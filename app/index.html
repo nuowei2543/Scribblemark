@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scribblemark</title>
+  <meta name="description" content="A local-first Markdown writing app for developers and writers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Scribblemark</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" type="button" id="open-folder">Open folder</button>
+      <button class="btn" type="button" id="open-file">Open file</button>
+      <button class="btn btn--primary" type="button" id="new-file">New</button>
+      <button class="btn" type="button" id="save">Save</button>
+      <button class="btn" type="button" id="export-html">HTML</button>
+      <button class="btn" type="button" id="export-pdf">PDF</button>
+      <button class="btn btn--ghost" type="button" id="settings">CSS</button>
+      <button class="btn btn--ghost" type="button" id="theme-toggle">Theme</button>
+      <button class="btn btn--ghost" type="button" id="command-palette">⌘K</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace">
+      <div class="sidebar-tabs" role="tablist">
+        <button class="sidebar-tab is-on" type="button" role="tab" aria-selected="true" data-tab="files">Files</button>
+        <button class="sidebar-tab" type="button" role="tab" aria-selected="false" data-tab="outline">Outline</button>
+      </div>
+      <div class="sidebar-panel" id="files-panel" role="tabpanel" aria-label="Files"></div>
+      <div class="sidebar-panel" id="outline-panel" role="tabpanel" aria-label="Outline" hidden></div>
+    </aside>
+
+    <main class="workbench">
+      <section class="editor-pane" aria-label="Markdown source">
+        <textarea id="editor" spellcheck="false" placeholder="# Start writing"></textarea>
+      </section>
+      <div class="divider" aria-hidden="true"></div>
+      <section class="preview-pane" aria-label="Rendered document">
+        <article class="markdown" id="preview"></article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <span id="status-path">Sample workspace</span>
+    <span id="status-save">Saved</span>
+    <span id="status-count">0 words</span>
+  </footer>
+
+  <dialog class="dialog" id="command-dialog" aria-labelledby="command-title">
+    <h2 id="command-title">Commands</h2>
+    <input class="field" type="search" id="command-search" placeholder="Search commands" autocomplete="off">
+    <div class="command-list" id="command-list"></div>
+  </dialog>
+
+  <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <h2 id="settings-title">Custom CSS</h2>
+    <p class="muted">CSS applies to the preview only and is saved in your browser.</p>
+    <textarea class="field field--area" id="custom-css" spellcheck="false" placeholder=".markdown { font-size: 18px; }"></textarea>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="clear-css">Reset</button>
+      <button class="btn btn--primary" type="button" id="save-css">Apply</button>
+    </div>
+  </dialog>
+
+  <input class="visually-hidden" type="file" id="file-input" accept=".md,.markdown,.txt" multiple>
+  <noscript>Scribblemark needs JavaScript to run the editor.</noscript>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
