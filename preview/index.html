@@ -1,0 +1,438 @@
+<!doctype html>
+<!-- type: software. deal: hero centred, nav-centre, footer-statement, close-word, buttons pill,
+     mark ring, grounds: topglow on nav+hero wrapper, band on split-text-left, card ground
+     gradient-mesh. effect: painterly-landscape in the hero frame. moment: word-highlight. -->
+<html lang="en" data-type="software" data-radius="soft" data-ground="painting" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scribblemark: markdown writing app for developers and writers</title>
+<meta name="description" content="Scribblemark writes markdown in one window: plain files on disk, live preview and custom CSS. No mode switch.">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+.hero__window { background:
+  radial-gradient(120% 60% at 70% 118%, #6f7f3a 0 40%, transparent 41%),
+  radial-gradient(90% 50% at 10% 108%, #57703f 0 42%, transparent 43%),
+  radial-gradient(80% 40% at 60% 92%, #9fb2c4 0 40%, transparent 41%),
+  linear-gradient(#5f93cc, #a9c7e4 70%, #c8d6dd); }
+.d-win--dark .d-win__body { grid-template-columns: 250px 1fr; min-height: 420px; }
+.d-win--dark .d-win__bar b { color: #eceef0; font-weight: 500; } .d-win--dark .d-win__bar .sp { flex: 1; }
+.hero__window .d-chat { padding: 14px 18px; gap: 8px; }
+.hero__window .d-msg--me small { display: none; }
+.hero__window .d-msg--bot { max-width: 86%; }
+.hero__window .d-msg--bot small { display: inline; margin: 0 0 0 8px; white-space: nowrap; }
+.inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+.inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #7d8389; font-size: 13px; }
+.inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+.inbox .t.is-on { background: rgb(255 255 255 / .07); }
+.inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--font-text); font-style: normal; color: #0c0d0f; }
+.inbox .t b { font-weight: 500; color: #eceef0; } .inbox .t time { color: #7d8389; font-size: 13px; }
+.inbox .t span { grid-column: 2 / -1; color: #8d9399; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo { display: grid; min-width: 0; align-content: start; }
+.d-msg--bot { background: #22262b; color: #e9ecee; }
+.acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #f2f2f0; color: #0c0d0f; }
+.acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
+#features .panel { --p-h: 336px; }
+#features .phone { width: 180px; }
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+#tabs .frame--split { --ratio: 0px; min-height: 560px; }
+@media (max-width: 639px) { #tabs .frame--split { min-height: 440px; } }
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/integrations/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<div class="bg-topglow">
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Scribblemark</a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="#features">Product</a>
+      <a class="nav__link" href="#app">Workspace</a>
+      <a class="nav__link" href="#tour">Tour</a>
+      <a class="nav__link" href="#faq">Questions</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#footer">Start writing</a>
+      <button class="btn btn--secondary lang-toggle" type="button" data-lang-toggle aria-pressed="false">中文</button>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text">
+    <div class="hero__c">
+      <h1 id="hero-h" aria-label="One window, no mode switch"><span class="ly-mark" aria-hidden="true"></span> One window, no mode switch</h1>
+      <p class="hero__lead">Scribblemark renders markdown as you type and keeps every file as plain text on disk. No separate preview pane, no opaque database.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#footer">Start writing</a><a class="btn btn--secondary" href="#app">See the workspace</a></div>
+    </div>
+    <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label="Scribblemark rendering a markdown draft as you type">
+      <div class="ly-piece d-win d-win--dark" aria-hidden="true">
+        <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Scribblemark</b> · release-note.md</span><span class="sp"></span><span>Live preview · Custom CSS</span></div>
+        <div class="d-win__body">
+          <div class="inbox">
+            <div class="q">Search</div>
+            <div class="t is-on"><i style="background:#dafa9c">R</i><b>release-note.md</b><time>2m</time><span>One window, no mode switch</span></div>
+            <div class="t"><i style="background:#a9c4f0">W</i><b>workflow.md</b><time>18m</time><span>Plain files on disk</span></div>
+            <div class="t"><i style="background:#9fd3b5">C</i><b>custom-css.md</b><time>1h</time><span>Own the page’s style</span></div>
+          </div>
+          <div class="convo">
+            <div class="d-chat" data-ly-steps="900">
+              <div class="d-msg d-msg--me"># One window, no mode switch</div>
+              <div class="d-msg d-msg--bot" data-step>Scribblemark renders markdown as you type, in the same window. There is no separate preview pane to chase.</div>
+              <div class="d-msg d-msg--me">Every file stays a plain markdown file on disk, so you can open it in any editor tomorrow.</div>
+              <div class="d-msg d-msg--bot" data-step>Custom CSS stays yours. Add a stylesheet once and the whole workspace keeps the page style you wrote.</div>
+              <div class="acts" data-step><span>Save</span><span>Export</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+<section class="section g2" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="group">
+      <div class="section-head">
+        <h2 id="features-h">Write in markdown, ship the page. <span class="muted">The four pieces that keep writing continuous.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Connect your apps</h3>
+          <p>Scribblemark reads the tools you already write in and keeps the workspace in step with them.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="21" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 180px);--ay-sm:24px" data-ui-loop>
+              <div class="ui ui-panel ui-apps" data-ui="integrations">
+                <div class="ui-head"><div class="ui-title">Connected apps</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 connected</div></div>
+                <ul class="ui-apps__list">
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="notion" src="assets/icons/notion.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Notion</span><span class="ui-app__sub">Reads the pages you publish</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="github" src="assets/icons/github.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">GitHub</span><span class="ui-app__sub">Commits markdown to a repo</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="figma" src="assets/icons/figma.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Figma</span><span class="ui-app__sub">Keeps product notes in step</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="slack" src="assets/icons/slack.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Slack</span><span class="ui-app__sub">Shares the draft when saved</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Tune the page</h3>
+          <p>Typography, preview and export live in one panel. Every setting stays in plain files you own.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="22" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:56px" data-ui-loop>
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head"><svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg><div class="ui-title">Workspace settings</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>4 of 5 on</div></div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Live preview</span><span class="ui-tg__sub">Renders while you type</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Live preview"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Plain files only</span><span class="ui-tg__sub">Markdown on disk, no database</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Plain files only"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Custom CSS</span><span class="ui-tg__sub">Loads from the workspace</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Custom CSS"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Export templates</span><span class="ui-tg__sub">HTML, PDF and DOCX</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Export templates"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Git status</span><span class="ui-tg__sub">Shows the repository state</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Git status"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card card--row card--open span-6">
+        <h3>Track your writing</h3>
+        <p>A checklist keeps the chapter, the review and the release notes moving in one place.</p>
+        <div class="panel" data-fx="gradient-mesh" data-fx-seed="23" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"drift":0}'>
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:calc(100% - 180px);--ay-sm:24px" data-ui-loop>
+            <div class="ui ui-panel ui-checks" data-ui="checklist">
+              <div class="ui-checks__head"><div class="ui-title">Release checklist</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
+              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+              <ul class="ui-checks__list">
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Draft the release note</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Check internal links</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Review the changelog</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Export the PDF</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Commit the folder</span></li>
+              </ul>
+            </div>
+          </div></div>
+        </div>
+      </article>
+      <article class="card card--row card--open span-6">
+        <h3>See the change</h3>
+        <p>Save, publish and handoff alerts stay in one quiet stack, so the writing surface never shouts.</p>
+        <div class="panel" data-fx="gradient-mesh" data-fx-seed="24" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"drift":0}'>
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:24px" data-ui-loop>
+            <div class="ui ui-notify" data-ui="notify">
+              <ul class="ui-notify__list" data-notify-list>
+                <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Scribblemark saved release-note.md<time>now</time></span><span class="ui-note__body">Plain file on disk, 2 minutes ago</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">AR</span><span class="ui-note__text"><span class="ui-note__title">Ana took over<time>4m</time></span><span class="ui-note__body">Custom CSS review, page 3</span></span></li>
+                <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">18 pages exported<time>12m</time></span><span class="ui-note__body">HTML and PDF, none failed</span></span></li>
+              </ul>
+            </div>
+          </div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="app" aria-labelledby="app-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="app-h">Every file, one workspace. <span class="muted">The folder you open stays yours.</span></h2>
+        </div>
+      </div>
+      <div class="span-6 start-7"><p class="t-lead muted">The left pane lists the markdown in your folder. The right pane opens the document, marks the phrase under review and renders the page as you write.</p></div>
+    </div>
+    <div class="ui app fill" role="img" aria-label="A markdown workspace with a document list beside an open note under live review" data-ui-pause-host>
+      <div class="app__pane app__pane--list">
+        <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Reading" data-done="Saved">
+          <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb"><span class="ui-brand" aria-hidden="true"></span>Workspace <i>/</i> <b>Docs</b></span><span class="ui-spacer"></span><span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span></div>
+          <div class="ui-win__body">
+            <nav class="ui-win__side" aria-hidden="true">
+              <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Docs<em>18</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Mine<em>6</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Review<em>3</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Saved</span>
+              <span class="ui-win__label">Folders</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>Product</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>Releases</span>
+            </nav>
+            <div class="ui-win__main">
+              <div class="ui-win__cols" aria-hidden="true"><span>Document</span><span>Path</span><span>Status</span><span>Age</span></div>
+              <ul class="ui-win__rows">
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RN</span><span class="ui-win__who">release-note.md</span><span class="ui-win__sub">Releases · one window</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2m</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">WF</span><span class="ui-win__who">workflow.md</span><span class="ui-win__sub">Product · plain files</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">18m</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CS</span><span class="ui-win__who">custom-css.md</span><span class="ui-win__sub">Product · own the style</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">1h</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TF</span><span class="ui-win__who">tour.md</span><span class="ui-win__sub">Product · three tabs</span><span class="ui-win__st is-you" data-st>Needs you</span><span class="ui-win__age">3h</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">AR</span><span class="ui-win__who">architecture.md</span><span class="ui-win__sub">Product · Tauri shell</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">6h</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">NB</span><span class="ui-win__who">export.md</span><span class="ui-win__sub">Product · HTML and PDF</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">1d</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LF</span><span class="ui-win__who">faq.md</span><span class="ui-win__sub">Product · plain answers</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">1d</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">JS</span><span class="ui-win__who">roadmap.md</span><span class="ui-win__sub">Product · next release</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">2d</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TK</span><span class="ui-win__who">metrics.md</span><span class="ui-win__sub">Product · writing speed</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">2d</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app__pane app__pane--open" data-ui-loop>
+        <div class="ui ui-doc" data-ui="doc">
+          <article class="ui-doc__page">
+            <div class="ui-doc__label">release-note.md, draft 4</div>
+            <div class="ui-doc__title">One window, no mode switch</div>
+            <div class="ui-doc__text">Scribblemark renders markdown as you type, in the same window. <mark class="ui-doc__mark is-on">No separate preview pane</mark> to chase.</div>
+            <div class="ui-doc__text">Every file stays a plain markdown file on disk. <mark class="ui-doc__mark" data-kind="Check" data-msg="The folder keeps the file identity across renames." data-where="Workflow, workspace controller">Custom CSS stays yours</mark>, and no database locks it in.</div>
+            <div class="ui-doc__text">The export path reads the same semantic AST as the editor, so the page you see is the page you ship.</div>
+            <div class="ui-doc__text">Atomic save protects every change: write to a temporary file, sync, rename, clean up.</div>
+          </article>
+          <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+            <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Check</span></div>
+            <div class="ui-doc__msg" data-doc-msg>No separate preview pane; the editor and preview share one surface.</div>
+            <div class="ui-doc__where" data-doc-where>Product · one window, no mode switch</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section bg-band" id="files" aria-labelledby="files-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="files-h">Plain files, open formats. <span class="muted">Nothing is locked in.</span></h2>
+          <p>Scribblemark writes markdown, HTML, PDF and DOCX. The folder you open is the archive you own.</p>
+        </div>
+      </div>
+      <div class="frame frame--split span-6 start-7">
+        <div class="stage stage--fade-br"><div class="at-corner wide" style="--w:680px" data-ui-loop>
+          <div class="ui ui-files" data-ui="files" data-reading="Reading {n} of {total}">
+            <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>12 files read</span></div>
+            <ul class="ui-files__grid">
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt=""></span><span class="ui-file__name">release-note.md</span><span class="ui-file__kind">Markdown</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt=""></span><span class="ui-file__name">workflow.md</span><span class="ui-file__kind">Markdown</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt=""></span><span class="ui-file__name">custom-css.md</span><span class="ui-file__kind">Markdown</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="github" src="assets/icons/github.svg" alt=""></span><span class="ui-file__name">repo.md</span><span class="ui-file__kind">Git</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><span class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></span></span><span class="ui-file__name">architecture.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><span class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></span></span><span class="ui-file__name">architecture.docx</span><span class="ui-file__kind">DOCX</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><span class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></span></span><span class="ui-file__name">architecture.html</span><span class="ui-file__kind">HTML</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="figma" src="assets/icons/figma.svg" alt=""></span><span class="ui-file__name">product-notes.md</span><span class="ui-file__kind">Figma</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="notion" src="assets/icons/notion.svg" alt=""></span><span class="ui-file__name">workspace.md</span><span class="ui-file__kind">Notion</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="slack" src="assets/icons/slack.svg" alt=""></span><span class="ui-file__name">team.md</span><span class="ui-file__kind">Slack</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="github" src="assets/icons/github.svg" alt=""></span><span class="ui-file__name">roadmap.md</span><span class="ui-file__kind">Git</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+              <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="md" src="assets/icons/md.svg" alt=""></span><span class="ui-file__name">faq.md</span><span class="ui-file__kind">Markdown</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section statement" id="statement" data-moment="word-highlight" aria-label="Why Scribblemark">
+  <div class="wrap">
+    <p class="t-label">Why writers switch</p>
+    <p class="mo-wh__text">The page should disappear, so the writing can stay. <strong>Scribblemark</strong> keeps the source and the rendered page in one surface, every file as plain markdown, and the workspace as a folder you own.</p>
+  </div>
+</section>
+<section class="section bg-band" id="tour" aria-labelledby="tour-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="tour-h">Tour the workspace. <span class="muted">Three places you work every day.</span></h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab is-on" id="tab-code" role="tab" aria-controls="panel-code screen-code" aria-selected="true">Edit code</button>
+          <button class="tab" id="tab-search" role="tab" aria-controls="panel-search screen-search" aria-selected="false" hidden>Search files</button>
+          <button class="tab" id="tab-stat" role="tab" aria-controls="panel-stat screen-stat" aria-selected="false" hidden>Read stats</button>
+        </div>
+      </div>
+      <div class="frame frame--split span-6 start-7" id="screen-code">
+        <div class="stage stage--fade-br"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px" id="panel-code" role="tabpanel" aria-labelledby="tab-code">
+          <div class="ui ui-panel ui-code" data-ui="code" data-ui-cycles="2">
+            <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>workspace.ts</span><span class="ui-code__tab"><i class="ui-code__lang">TS</i>doc.ts</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>1 fix</span></div>
+            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="12"><span class="k">export async function</span> <span class="f">save</span>(doc) {</span>
+<span class="ui-code__ln" data-n="13">  <span class="k">const</span> block = <span class="f">parse</span>(doc.raw);</span>
+<span class="ui-code__ln" data-n="14" data-note="Writes to a temporary file.">  <span class="k">if</span> (!block) <span class="k">return</span> <span class="k">null</span>;</span>
+<span class="ui-code__ln is-mark" data-n="15">  <span class="k">const</span> written = <span class="k">await</span> <span class="f">write</span>(doc.path, block);</span>
+<span class="ui-code__ln" data-n="16">  <span class="c">// atomic save: temp file, fsync, rename</span></span>
+<span class="ui-code__ln" data-n="17" data-note="Renames the temp file into place.">  <span class="k">await</span> <span class="f">rename</span>(written.path, doc.path);</span>
+<span class="ui-code__ln" data-n="18">  <span class="k">return</span> written;</span>
+<span class="ui-code__ln" data-n="19">}</span></code></pre>
+            <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Added: atomic save protects the folder.</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="frame frame--split span-6 start-7" id="screen-search" hidden>
+        <div class="stage stage--fade-br"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:56px" id="panel-search" role="tabpanel" aria-labelledby="tab-search" hidden>
+          <div class="ui ui-panel ui-search" data-ui="search" data-ui-cycles="2">
+            <div class="ui-search__field"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-search__q"><span data-search-q>plain files</span><i class="ui-search__caret"></i></span><kbd class="ui-search__kbd">Ctrl K</kbd></div>
+            <div class="ui-search__group">Documents</div>
+            <ul class="ui-search__list" data-search-list>
+              <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>plain files</b> in workflow.md</span><span class="ui-search__m">Markdown</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>plain files</b> on disk, no database</span><span class="ui-search__m">Release</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">Custom <b>plain files</b> and workspace CSS</span><span class="ui-search__m">FAQ</span></li>
+            </ul>
+            <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="frame frame--split span-6 start-7" id="screen-stat" hidden>
+        <div class="stage stage--fade-br"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:56px" id="panel-stat" role="tabpanel" aria-labelledby="tab-stat" hidden>
+          <div class="ui ui-panel ui-stat" data-ui="stat" data-from="18" data-to="24" data-suffix=" min">
+            <div class="ui-stat__head">
+              <div class="ui-stat__top"><span class="ui-stat__label">Writing this release note</span><span class="ui-stat__range">Last 14 days<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
+              <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>24 min</span><span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>6 min</span><span class="ui-stat__sub">vs. the 14 days before</span></div>
+            </div>
+            <div class="ui-stat__chart"><svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/><path class="ui-stat__cover" fill-rule="evenodd" d=""/><g class="ui-stat__bars"><rect rx="3" x="0.00" y="49.04" width="21.14" height="70.96"/><rect rx="3" x="29.14" y="40.86" width="21.14" height="79.14"/><rect rx="3" x="58.29" y="44.95" width="21.14" height="75.05"/><rect rx="3" x="87.43" y="36.76" width="21.14" height="83.24"/><rect rx="3" x="116.57" y="42.22" width="21.14" height="77.78"/><rect rx="3" x="145.71" y="34.04" width="21.14" height="85.96"/><rect rx="3" x="174.86" y="38.13" width="21.14" height="81.87"/><rect rx="3" x="204.00" y="29.94" width="21.14" height="90.06"/><rect rx="3" x="233.14" y="35.40" width="21.14" height="84.60"/><rect rx="3" x="262.29" y="25.85" width="21.14" height="94.15"/><rect rx="3" x="291.43" y="31.31" width="21.14" height="88.69"/><rect rx="3" x="320.57" y="23.12" width="21.14" height="96.88"/><rect rx="3" x="349.71" y="27.21" width="21.14" height="92.79"/><rect rx="3" x="378.86" y="16.30" width="21.14" height="103.70"/></g></svg><div class="ui-stat__axis" aria-hidden="true"><span>Nov 13</span><span>Nov 20</span><span>Today</span></div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap grid">
+    <div class="span-5">
+      <div class="section-head">
+        <h2 id="faq-h">Questions</h2>
+        <p>The answers the product gives, in plain words.</p>
+        <a class="link" href="#footer">Start writing</a>
+      </div>
+    </div>
+    <div class="span-6 start-7">
+      <div class="faq">
+        <div class="faq__item"><h3>Are my files saved on disk?</h3><p>Yes. Every document is a plain markdown file in the folder you open. There is no opaque database.</p></div>
+        <div class="faq__item"><h3>Can I preview while I write?</h3><p>Yes. Scribblemark renders the page in the same window as you type, so there is no mode switch.</p></div>
+        <div class="faq__item"><h3>Can I use custom CSS?</h3><p>Yes. Add a stylesheet to the workspace and Scribblemark keeps the page style you wrote.</p></div>
+        <div class="faq__item"><h3>Which formats can I export?</h3><p>HTML and PDF are in the first release. DOCX and image export follow in the next phases.</p></div>
+        <div class="faq__item"><h3>Is Scribblemark a subscription?</h3><p>Pricing has not been set, so this page does not show a plan.</p></div>
+        <div class="faq__item"><h3>Is there a mobile version?</h3><p>Not in the first release. The desktop app is the product model.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer closing footer--statement" id="footer" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head"><h2 id="close-h">Start writing</h2></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#top">Start writing</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5"><a class="footer__mark" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Scribblemark</a></div>
+        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#app">Workspace</a></li><li><a href="#tour">Tour</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Questions</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#footer">Contact</a></li><li><a href="#top">Top</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Scribblemark</span><span><a href="#faq">Privacy</a> &nbsp; <a href="#faq">Terms</a></span></div>
+    </div>
+  </div>
+</footer>
+<script>
+  document.documentElement.dataset.lang = localStorage.getItem("scribblemark-lang") || "en";
+  if (document.documentElement.dataset.lang === "zh") localStorage.setItem("scribblemark-lang", "zh");
+</script>
+<script src="assets/i18n.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
