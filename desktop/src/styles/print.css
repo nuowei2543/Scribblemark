@@ -1,0 +1,100 @@
+@media print {
+  @page {
+    margin: 18mm 20mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    background: #fff;
+    color: #171816;
+  }
+
+  .app-shell {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: 0;
+  }
+
+  .topbar,
+  .sidebar,
+  .statusbar,
+  .overlay,
+  .error-toast {
+    display: none !important;
+  }
+
+  .workspace,
+  .workbench {
+    display: block;
+    overflow: visible;
+    background: #fff;
+  }
+
+  .editor-scroll {
+    height: auto;
+    overflow: visible;
+  }
+
+  .editor-paper {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .markdown-editor {
+    min-height: 0;
+    color: #171816;
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+
+  .markdown-editor h1,
+  .markdown-editor h2,
+  .markdown-editor h3,
+  .markdown-editor h4,
+  .markdown-editor h5,
+  .markdown-editor h6 {
+    color: #111;
+    break-after: avoid;
+  }
+
+  .markdown-editor p,
+  .markdown-editor li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .markdown-editor a {
+    color: #315829;
+  }
+
+  .markdown-editor code,
+  .markdown-editor pre,
+  .markdown-editor th {
+    border-color: #dedfd5;
+    background: #f5f5ef;
+    color: #171816;
+  }
+
+  .markdown-editor blockquote {
+    border-left-color: #7c8d6d;
+    color: #555b4e;
+  }
+
+  .markdown-editor table,
+  .markdown-editor pre,
+  .markdown-editor img {
+    break-inside: avoid;
+  }
+
+  .markdown-editor .tableWrapper {
+    overflow: visible;
+    border-color: #dedfd5;
+  }
+}

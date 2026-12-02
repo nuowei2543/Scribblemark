@@ -176,32 +176,11 @@ body {
 
 .workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
 }
 
-.editor-pane, .preview-pane { min-width: 0; min-height: 0; overflow: auto; }
-
-.editor-pane { background: var(--bg); }
-
-#editor {
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  border: 0;
-  resize: none;
-  padding: 24px;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-#editor:focus-visible { outline: none; }
-.divider { background: var(--line); }
-
-.preview-pane { background: var(--surface); }
+.editor-pane { min-width: 0; min-height: 0; overflow: auto; position: relative; background: var(--bg); }
 
 .markdown {
   padding: 32px;
@@ -330,4 +309,5 @@ body {
   .markdown { max-width: none; padding: 0; color: #111; }
   .markdown pre, .markdown code { background: #f2f2f2; border-color: #ddd; color: #111; }
   .markdown blockquote { color: #555; }
+.block-editor { display: none !important; }
 }

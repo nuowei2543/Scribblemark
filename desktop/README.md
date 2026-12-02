@@ -1,0 +1,103 @@
+# Scribblemark Desktop
+
+The formal desktop application for Scribblemark. It uses a direct-editing Markdown surface: rendered typography is the editing surface, with no separate preview pane.
+
+## Stack
+
+| Layer | Technology |
+| --- | --- |
+| Desktop shell | Tauri 2 |
+| UI | React 18 + TypeScript |
+| Build | Vite 6 |
+| Editor | TipTap 3 on ProseMirror |
+| Source mode | CodeMirror 6, lazy-loaded |
+| Markdown | TipTap Markdown (`marked` pipeline) |
+| State | Zustand |
+| Native commands | Rust |
+| File watching | `notify` 6 in Rust |
+| Styling | CSS custom properties |
+
+The production bundle is local-first. The only runtime network capability currently allowed by the CSP is the local Tauri IPC channel and the Vite development server.
+
+## Structure
+
+```text
+desktop/
+  src/
+    components/          Application chrome and dialogs
+    features/editor/     TipTap direct-editing surface
+    lib/                 Text, export, and shared utilities
+    platform/            Tauri and browser filesystem adapters
+    stores/              Workspace and preference state
+    styles/              Tokens, app chrome, editor, print
+  src-tauri/
+    capabilities/        Tauri permission scope
+    icons/               Generated application icons
+    src/commands.rs      Workspace and file commands
+    src/menu.rs          Native menu builder and event bridge
+    src/watcher.rs       Recursive workspace file watcher
+    tauri.conf.json      Window, CSP, bundle configuration
+```
+
+## Requirements
+
+- Node.js 20.19 or newer
+- pnpm 11
+- Rust stable
+- macOS: Xcode Command Line Tools
+- Linux: the system packages required by Tauri 2
+- Windows: WebView2 and the Rust MSVC toolchain
+
+## Develop
+
+```bash
+cd desktop
+pnpm install
+pnpm dev
+```
+
+`pnpm dev` opens the browser fallback at `http://localhost:1420`. The fallback uses a local demo workspace so the full UI can be reviewed without the native shell.
+
+Run the native desktop app:
+
+```bash
+pnpm tauri:dev
+```
+
+Build a platform bundle:
+
+```bash
+pnpm tauri:build
+```
+
+## File Safety
+
+- Folder access is granted through the native dialog.
+- Rust stores the active workspace root and rejects paths outside it.
+- Reads and writes are limited to `.md`, `.markdown`, and `.txt`.
+- Saves use an atomic write primitive.
+- Every automatic or manual save first compares the expected disk version. If another program changed the file, the write is cancelled and the conflict dialog opens instead of overwriting external work.
+- The native watcher recursively monitors the active workspace, debounces filesystem events for 300ms in Rust, then coalesces UI refreshes for 320ms.
+- Changes without local edits reload silently. Changes with unsaved local edits open a conflict dialog with Reload from Disk, Keep My Version, and Save As.
+- If the active file is moved or deleted externally, the editor keeps the in-memory text and offers Close File or Save As.
+- While a conflict is unresolved, save, file switching, close, and quit are blocked; the status bar can reopen the dialog.
+- New files are created with `create_new`, preventing accidental overwrite.
+- Rename and move operations stay inside the workspace and reject collisions.
+- Delete moves the file to the system Trash instead of unlinking it directly.
+- Save As may switch the active workspace root to the chosen destination folder.
+- HTML export uses a native save dialog and only accepts an `.html` or `.htm` target.
+- Recent files and workspaces are validated in one native batch. Missing paths are removed before the native menu is rebuilt.
+
+## Current Scope
+
+v0.2 core slice implements direct editing, folder and single-file opening, automatic save, HTML export and print/PDF, four sidebar views (files, outline, documents, filename search), quick open, recent files and workspaces in both the native submenus and quick-open panel, command palette, find and replace, whole-document stats, source mode, focus mode, typewriter mode, task lists, common formatting shortcuts, dark/light themes, custom CSS, and complete Chinese/English UI copy.
+
+Source mode is a lazy-loaded CodeMirror 6 chunk. The direct editor remains mounted and synchronized underneath it, so switching surfaces preserves content and avoids an edit/preview split.
+
+Native application menus are generated from a single frontend menu tree and rebuilt when language, document state, save state, view mode, or theme changes. macOS uses the system menu bar; Windows and Linux use the window menu bar. Menu selections and the browser shortcut router share the same command IDs with timestamp-based de-duplication.
+
+The file lifecycle now covers Save As, rename, move, move to Trash, reveal in file manager, file properties, close window, and quit. Closing or quitting waits for pending automatic saves first. Rename, move, and delete are confirmed where appropriate, and read-only files remain exportable and Save-As-able.
+
+The native menu rebuilds its Recent Files and Recent Workspaces submenus as paths change. Workspace changes from outside Scribblemark are detected by the Rust watcher and handled without an edit/preview split or a blocking reload.
+
+Not yet implemented: image asset protocol, math/callout/TOC blocks, SQLite full-text search, recovery snapshots, DOCX export, and updater signing.

@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scribblemark v0.2 关键界面线框</title>
+    <style>
+      :root {
+        --paper: #f4f4ee;
+        --panel: #ffffff;
+        --ink: #20231d;
+        --soft: #5f6558;
+        --faint: #929888;
+        --line: #d9dbd1;
+        --line-strong: #bec2b5;
+        --wash: #eceee6;
+        --wash-2: #e4e7dc;
+        --accent: #315829;
+        --accent-soft: #e2ebdd;
+        --danger: #9f3229;
+        --danger-soft: #f4e2df;
+        --shadow: 0 24px 70px rgba(38, 44, 32, 0.12);
+        --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+        --sans: "Instrument Sans", "Avenir Next", "PingFang SC", "Microsoft YaHei",
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 12% 10%, #ffffff 0, transparent 24rem),
+          linear-gradient(#e8eae2 1px, transparent 1px),
+          linear-gradient(90deg, #e8eae2 1px, transparent 1px),
+          var(--paper);
+        background-size: auto, 28px 28px, 28px 28px, auto;
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page-head {
+        max-width: 1460px;
+        margin: 0 auto;
+        padding: 64px 48px 26px;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 860px;
+        margin: 12px 0 10px;
+        font-size: 44px;
+        font-weight: 560;
+        letter-spacing: -0.045em;
+        line-height: 1.04;
+      }
+
+      .lede {
+        max-width: 820px;
+        margin: 0;
+        color: var(--soft);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+
+      .meta {
+        padding: 7px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.66);
+        color: var(--soft);
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1180px) 248px;
+        gap: 26px;
+        max-width: 1460px;
+        margin: 0 auto;
+        padding: 30px 48px 64px;
+        scroll-margin-top: 30px;
+      }
+
+      body.is-single .stage {
+        display: none;
+      }
+
+      body.is-single .stage.is-target {
+        display: grid;
+        justify-content: center;
+        max-width: none;
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      body.is-single .page-head {
+        display: none;
+      }
+
+      body.is-single .notes {
+        padding-top: 40px;
+      }
+
+      .window {
+        position: relative;
+        width: 1180px;
+        height: 760px;
+        overflow: hidden;
+        border: 1px solid #c9ccc0;
+        border-radius: 13px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .window-top {
+        height: 102px;
+        border-bottom: 1px solid var(--line);
+        background: #fbfbf8;
+      }
+
+      .titlebar {
+        display: flex;
+        align-items: center;
+        height: 30px;
+        padding: 0 13px;
+        border-bottom: 1px solid #e7e8e1;
+        background: #f6f6f1;
+      }
+
+      .traffic {
+        display: flex;
+        gap: 6px;
+        width: 58px;
+      }
+
+      .traffic i {
+        width: 8px;
+        height: 8px;
+        border: 1px solid #b7baae;
+        border-radius: 999px;
+        background: #dddfd6;
+      }
+
+      .window-title {
+        flex: 1;
+        color: var(--soft);
+        font-family: var(--mono);
+        font-size: 9px;
+        text-align: center;
+        letter-spacing: 0.02em;
+      }
+
+      .window-tools {
+        width: 58px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 9px;
+        text-align: right;
+      }
+
+      .menu-row {
+        display: flex;
+        align-items: center;
+        height: 24px;
+        padding: 0 12px;
+        color: var(--soft);
+        font-size: 9px;
+      }
+
+      .menu-row span {
+        padding: 3px 7px;
+        border-radius: 4px;
+      }
+
+      .menu-row .selected {
+        background: var(--wash);
+        color: var(--ink);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 48px;
+        padding: 0 14px;
+        border-top: 1px solid #eeeeE8;
+      }
+
+      .icon-button,
+      .mini-button {
+        display: inline-grid;
+        place-items: center;
+        height: 28px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--soft);
+        font-size: 10px;
+      }
+
+      .icon-button {
+        width: 28px;
+      }
+
+      .mini-button {
+        padding: 0 9px;
+        border-color: var(--line);
+        background: #fff;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 190px;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--accent);
+        border-radius: 7px;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 700;
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 11px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand small {
+        display: block;
+        margin-top: 1px;
+        color: var(--faint);
+        font-size: 8px;
+      }
+
+      .command {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 8px;
+        height: 28px;
+        padding: 0 9px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #f8f8f4;
+        color: var(--faint);
+        font-size: 9px;
+      }
+
+      .command kbd,
+      .shortcut,
+      .keycap {
+        border: 1px solid var(--line-strong);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        background: #fff;
+        color: var(--soft);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .command kbd {
+        margin-left: auto;
+        padding: 2px 4px;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .save-pill {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 9px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--soft);
+        font-size: 9px;
+      }
+
+      .save-pill i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .body-grid {
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        height: calc(100% - 102px);
+      }
+
+      .body-grid.no-sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        overflow: hidden;
+        border-right: 1px solid var(--line);
+        background: #fafaf6;
+      }
+
+      .side-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        height: 42px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .side-tab {
+        display: grid;
+        place-items: center;
+        color: var(--faint);
+        font-size: 9px;
+      }
+
+      .side-tab.active {
+        box-shadow: inset 0 -2px 0 var(--accent);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .sidebar-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 38px;
+        padding: 0 12px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .tree {
+        padding: 2px 8px;
+        font-size: 10px;
+      }
+
+      .tree-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        height: 27px;
+        padding: 0 8px;
+        border-radius: 5px;
+        color: var(--soft);
+      }
+
+      .tree-row.child {
+        padding-left: 25px;
+      }
+
+      .tree-row.grandchild {
+        padding-left: 42px;
+      }
+
+      .tree-row.active {
+        background: var(--wash);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .tree-icon {
+        width: 10px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        text-align: center;
+      }
+
+      .workspace-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 8px 10px 4px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .side-footer {
+        position: absolute;
+        bottom: 28px;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 232px;
+        height: 34px;
+        padding: 0 10px;
+        border-top: 1px solid var(--line);
+        background: #fafaf6;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .editor {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 0, #ffffff 0, transparent 36rem),
+          #fdfdfb;
+      }
+
+      .paper {
+        width: 690px;
+        margin: 0 auto;
+        padding: 54px 42px 110px;
+      }
+
+      .paper .h1 {
+        margin: 0 0 12px;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.045em;
+      }
+
+      .paper .h2 {
+        margin: 26px 0 8px;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .paper p,
+      .paper li {
+        margin: 0 0 10px;
+        color: #383d33;
+        font-size: 12px;
+        line-height: 1.75;
+      }
+
+      .paper .muted {
+        color: var(--faint);
+      }
+
+      .paper .mark {
+        padding: 2px 3px;
+        border-radius: 3px;
+        background: var(--accent-soft);
+      }
+
+      .quote {
+        margin: 15px 0;
+        padding: 4px 0 4px 12px;
+        border-left: 2px solid #9eaf91;
+        color: var(--soft);
+        font-size: 11px;
+      }
+
+      .code {
+        margin: 14px 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #f6f7f1;
+        color: #42483d;
+        font-family: var(--mono);
+        font-size: 9px;
+        line-height: 1.65;
+      }
+
+      .fake-table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        font-size: 9px;
+      }
+
+      .fake-table th,
+      .fake-table td {
+        padding: 7px 9px;
+        border: 1px solid var(--line);
+        text-align: left;
+      }
+
+      .fake-table th {
+        background: #f5f6ef;
+        font-weight: 600;
+      }
+
+      .statusbar {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        height: 28px;
+        padding: 0 12px;
+        border-top: 1px solid var(--line);
+        background: #fafaf6;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .statusbar .right {
+        display: flex;
+        gap: 14px;
+        margin-left: auto;
+      }
+
+      .overlay {
+        position: absolute;
+        z-index: 20;
+        inset: 0;
+        display: grid;
+        place-items: start center;
+        padding-top: 78px;
+        background: rgba(37, 42, 32, 0.22);
+        backdrop-filter: blur(2px);
+      }
+
+      .palette {
+        width: 570px;
+        overflow: hidden;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 30px 80px rgba(30, 34, 26, 0.24);
+      }
+
+      .palette-input {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 48px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+        color: var(--soft);
+        font-size: 11px;
+      }
+
+      .palette-input strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .palette-section {
+        padding: 8px 8px 4px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .palette-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 38px;
+        padding: 0 10px;
+        border-radius: 6px;
+        color: var(--soft);
+        font-size: 10px;
+      }
+
+      .palette-row.active {
+        background: var(--wash);
+        color: var(--ink);
+      }
+
+      .palette-row .path {
+        color: var(--faint);
+        font-size: 8px;
+      }
+
+      .palette-row .shortcut {
+        margin-left: auto;
+        padding: 2px 5px;
+      }
+
+      .palette-icon {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: #fafaf6;
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .findbar {
+        position: absolute;
+        z-index: 12;
+        top: 13px;
+        right: 14px;
+        width: 420px;
+        overflow: hidden;
+        border: 1px solid var(--line-strong);
+        border-radius: 9px;
+        background: #fff;
+        box-shadow: 0 16px 40px rgba(30, 34, 26, 0.16);
+      }
+
+      .find-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 0 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .find-input {
+        flex: 1;
+        color: var(--ink);
+        font-size: 10px;
+      }
+
+      .find-count {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 8px;
+      }
+
+      .toggle {
+        padding: 3px 5px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7px;
+      }
+
+      .toggle.on {
+        border-color: #a9b89e;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .search-panel {
+        padding: 10px;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        padding: 0 9px;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--soft);
+        font-size: 9px;
+      }
+
+      .search-summary {
+        margin: 12px 3px 7px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .search-result {
+        padding: 8px;
+        border-radius: 6px;
+      }
+
+      .search-result:hover,
+      .search-result.active {
+        background: var(--wash);
+      }
+
+      .search-result strong {
+        display: block;
+        font-size: 9px;
+      }
+
+      .search-result small {
+        display: block;
+        margin-top: 3px;
+        color: var(--faint);
+        font-size: 8px;
+      }
+
+      .future-note {
+        margin: 12px 2px 0;
+        padding: 8px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 6px;
+        color: var(--faint);
+        font-size: 8px;
+        line-height: 1.5;
+      }
+
+      .doc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 30px;
+        background: #f7f7f2;
+        height: calc(100% - 102px);
+      }
+
+      .mode-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+      }
+
+      .mode-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 38px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .mode-card__head span {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7px;
+      }
+
+      .mode-body {
+        padding: 22px 20px;
+        font-size: 10px;
+        line-height: 1.65;
+      }
+
+      .mode-body h3 {
+        margin: 0 0 11px;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+      }
+
+      .mode-body p {
+        margin: 0 0 9px;
+      }
+
+      .mode-body.focus p {
+        color: #b7bbb0;
+      }
+
+      .mode-body.focus .focus-line {
+        color: var(--ink);
+      }
+
+      .mode-body.source {
+        background: #fafaf6;
+        font-family: var(--mono);
+        font-size: 8px;
+        line-height: 1.8;
+      }
+
+      .source-token {
+        color: var(--accent);
+      }
+
+      .caret {
+        display: inline-block;
+        width: 1px;
+        height: 13px;
+        margin: 0 1px -3px;
+        background: var(--accent);
+      }
+
+      .typewriter-guide {
+        position: relative;
+      }
+
+      .typewriter-guide::before {
+        position: absolute;
+        top: 50%;
+        right: -20px;
+        left: -20px;
+        height: 36px;
+        border-top: 1px dashed #d6dacd;
+        border-bottom: 1px dashed #d6dacd;
+        content: "";
+      }
+
+      .modal {
+        position: absolute;
+        z-index: 30;
+        top: 50%;
+        left: 50%;
+        width: 660px;
+        overflow: hidden;
+        border: 1px solid var(--line-strong);
+        border-radius: 11px;
+        background: #fff;
+        box-shadow: 0 30px 90px rgba(30, 34, 26, 0.26);
+        transform: translate(-50%, -50%);
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 20px 22px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .modal-head h2 {
+        margin: 4px 0 0;
+        font-size: 20px;
+        letter-spacing: -0.03em;
+      }
+
+      .modal-head .close {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .modal-body {
+        padding: 18px 22px;
+      }
+
+      .format-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+      }
+
+      .format-card {
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fcfcf9;
+      }
+
+      .format-card.active {
+        border-color: #94a789;
+        background: var(--accent-soft);
+      }
+
+      .format-card.disabled {
+        opacity: 0.46;
+      }
+
+      .format-card b {
+        display: block;
+        font-size: 11px;
+      }
+
+      .format-card small {
+        display: block;
+        margin-top: 5px;
+        color: var(--faint);
+        font-size: 7px;
+        line-height: 1.45;
+      }
+
+      .field {
+        margin-top: 16px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .field-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: #fbfbf8;
+        color: var(--soft);
+        font-size: 9px;
+      }
+
+      .field-box span:last-child {
+        margin-left: auto;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7px;
+      }
+
+      .modal-foot {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 12px 22px;
+        border-top: 1px solid var(--line);
+        background: #fafaf6;
+      }
+
+      .button {
+        height: 30px;
+        padding: 0 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--soft);
+        font-size: 9px;
+      }
+
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .button.danger {
+        border-color: #cda6a1;
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .sheet {
+        position: absolute;
+        z-index: 15;
+        top: 0;
+        right: 0;
+        bottom: 28px;
+        width: 350px;
+        border-left: 1px solid var(--line-strong);
+        background: #fff;
+        box-shadow: -24px 0 70px rgba(30, 34, 26, 0.14);
+      }
+
+      .sheet-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 20px 18px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sheet-head h2 {
+        margin: 4px 0 0;
+        font-size: 17px;
+        letter-spacing: -0.025em;
+      }
+
+      .sheet-section {
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .prop-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 6px 0;
+        color: var(--soft);
+        font-size: 9px;
+      }
+
+      .prop-row span:first-child {
+        color: var(--faint);
+      }
+
+      .prop-row span:last-child {
+        font-family: var(--mono);
+        font-size: 8px;
+        text-align: right;
+      }
+
+      .action-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 34px;
+        margin-top: 6px;
+        padding: 0 9px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fcfcf9;
+        color: var(--soft);
+        font-size: 9px;
+        text-align: left;
+      }
+
+      .action-row.danger {
+        border-color: #e2ccc8;
+        background: #fdf8f7;
+        color: var(--danger);
+      }
+
+      .settings {
+        position: absolute;
+        z-index: 30;
+        top: 50%;
+        left: 50%;
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        width: 820px;
+        height: 540px;
+        overflow: hidden;
+        border: 1px solid var(--line-strong);
+        border-radius: 11px;
+        background: #fff;
+        box-shadow: 0 30px 90px rgba(30, 34, 26, 0.26);
+        transform: translate(-50%, -50%);
+      }
+
+      .settings-nav {
+        padding: 20px 12px;
+        border-right: 1px solid var(--line);
+        background: #f7f7f2;
+      }
+
+      .settings-nav h2 {
+        margin: 0 8px 16px;
+        font-size: 16px;
+        letter-spacing: -0.03em;
+      }
+
+      .settings-nav div {
+        margin-bottom: 3px;
+        padding: 8px 9px;
+        border-radius: 6px;
+        color: var(--faint);
+        font-size: 9px;
+      }
+
+      .settings-nav .active {
+        background: var(--wash);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .settings-content {
+        padding: 24px 26px;
+      }
+
+      .settings-content h3 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -0.03em;
+      }
+
+      .settings-content > p {
+        margin: 6px 0 20px;
+        color: var(--faint);
+        font-size: 9px;
+      }
+
+      .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .theme-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fcfcf9;
+      }
+
+      .theme-card.active {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent-soft);
+      }
+
+      .theme-preview {
+        height: 82px;
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .theme-preview.light {
+        background: #fbfbf7;
+      }
+
+      .theme-preview.paper {
+        background: #f1ead9;
+        color: #514633;
+      }
+
+      .theme-preview.dark {
+        background: #1c1e1a;
+        color: #e1e4d7;
+      }
+
+      .theme-preview.newsprint {
+        background: #f3f1ea;
+        color: #292b26;
+      }
+
+      .theme-preview.slate {
+        background: #27302e;
+        color: #edf1e9;
+      }
+
+      .theme-preview.forest {
+        background: #e8eee1;
+        color: #273522;
+      }
+
+      .theme-preview b {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 11px;
+      }
+
+      .theme-preview i {
+        display: block;
+        width: 82%;
+        height: 3px;
+        margin-bottom: 5px;
+        border-radius: 9px;
+        background: currentColor;
+        opacity: 0.22;
+      }
+
+      .theme-card__name {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        color: var(--soft);
+        font-size: 8px;
+      }
+
+      .theme-card__name span:last-child {
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 7px;
+      }
+
+      .setting-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 14px;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--soft);
+        font-size: 9px;
+      }
+
+      .toggle-pill {
+        width: 28px;
+        height: 15px;
+        padding: 2px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      .toggle-pill::after {
+        display: block;
+        width: 11px;
+        height: 11px;
+        margin-left: 13px;
+        border-radius: 50%;
+        background: #fff;
+        content: "";
+      }
+
+      .notes {
+        padding-top: 15px;
+      }
+
+      .notes h2 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        letter-spacing: -0.035em;
+      }
+
+      .notes .tag {
+        display: inline-block;
+        margin-bottom: 17px;
+        padding: 4px 7px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .notes ol {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .notes li {
+        margin: 0 0 13px;
+        padding-left: 2px;
+        color: var(--soft);
+        font-size: 11px;
+        line-height: 1.55;
+      }
+
+      .notes li strong {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .notes .decision {
+        margin-top: 22px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.66);
+        color: var(--soft);
+        font-size: 9px;
+        line-height: 1.55;
+      }
+
+      .notes .decision strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 9px;
+      }
+
+      .caption {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        color: var(--faint);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .caption i {
+        display: block;
+        width: 22px;
+        height: 1px;
+        background: var(--line-strong);
+      }
+
+      .pin {
+        display: inline-grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border: 1px solid #91a286;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 7px;
+        font-weight: 700;
+      }
+
+      .annotation-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .floating-pin {
+        position: absolute;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border: 1px solid #819576;
+        border-radius: 50%;
+        background: #eef4e9;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 7px;
+        font-weight: 700;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+        .stage {
+          break-after: page;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-head">
+      <div class="eyebrow">Scribblemark / v0.2 design pack</div>
+      <h1>关键界面线框</h1>
+      <p class="lede">
+        这一组线框只确定信息层级、交互位置和状态，不定稿视觉皮肤。核心约束是：直接编辑、无编辑/预览分栏、菜单与命令面板共享同一套动作。
+      </p>
+      <div class="meta-row">
+        <span class="meta">Desktop · 1180 × 760</span>
+        <span class="meta">macOS 使用系统菜单栏</span>
+        <span class="meta">Windows / Linux 保留窗口菜单栏</span>
+        <span class="meta">Mod = Cmd / Ctrl</span>
+      </div>
+    </header>
+
+    <section class="stage" data-screen="workspace">
+      <div>
+        <div class="caption"><i></i>01 / 默认写作工作区</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar">
+              <div class="traffic"><i></i><i></i><i></i></div>
+              <div class="window-title">project-docs / architecture.md — Scribblemark</div>
+              <div class="window-tools">···</div>
+            </div>
+            <div class="menu-row">
+              <span>文件</span><span>编辑</span><span>段落</span><span>格式</span
+              ><span class="selected">视图</span><span>主题</span><span>帮助</span>
+            </div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand">
+                <span class="brand-mark">S</span>
+                <span><strong>Scribblemark</strong><small>project-docs</small></span>
+              </div>
+              <div class="command">
+                <span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd>
+              </div>
+              <div class="top-actions">
+                <span class="save-pill"><i></i>已保存</span>
+                <button class="mini-button">导出</button>
+                <button class="icon-button">◐</button>
+                <button class="mini-button">EN</button>
+                <button class="icon-button">⚙</button>
+              </div>
+            </div>
+          </div>
+          <div class="body-grid">
+            <aside class="sidebar">
+              <div class="side-tabs">
+                <div class="side-tab active">文件</div>
+                <div class="side-tab">大纲</div>
+                <div class="side-tab">文档</div>
+                <div class="side-tab">搜索</div>
+              </div>
+              <div class="workspace-label"><span>project-docs</span><span>＋</span></div>
+              <div class="tree">
+                <div class="tree-row"><span class="tree-icon">▾</span> guides</div>
+                <div class="tree-row child"><span class="tree-icon">M↓</span> writing.md</div>
+                <div class="tree-row child"><span class="tree-icon">M↓</span> shortcuts.md</div>
+                <div class="tree-row"><span class="tree-icon">▾</span> product</div>
+                <div class="tree-row child active">
+                  <span class="tree-icon">M↓</span> architecture.md
+                </div>
+                <div class="tree-row child"><span class="tree-icon">M↓</span> roadmap.md</div>
+                <div class="tree-row"><span class="tree-icon">M↓</span> README.md</div>
+                <div class="tree-row"><span class="tree-icon">M↓</span> running-notes.md</div>
+              </div>
+              <div class="side-footer"><span>＋ 新建文件</span><span>‹ &nbsp; &lt;/&gt;</span></div>
+            </aside>
+            <main class="editor">
+              <div class="paper">
+                <div class="h1">Local-first writing, without the friction</div>
+                <p class="muted">
+                  Scribblemark keeps Markdown on disk and turns the editing surface into the reading surface.
+                </p>
+                <div class="h2">Working principles</div>
+                <p>
+                  Every document is a plain file. The app should make the path, save state and workspace boundary visible without competing with the writing.
+                </p>
+                <div class="quote">
+                  The interface should disappear so the writing can stay.
+                </div>
+                <div class="h2">Command surface</div>
+                <p>
+                  Search both files and commands from one entry point. Use <span class="mark">⌘ K</span> for commands and <span class="mark">⌘ P</span> for files.
+                </p>
+                <div class="code">⌘ K&nbsp;&nbsp;command palette<br />⌘ P&nbsp;&nbsp;quick open<br />⌘ ⇧ L&nbsp;toggle sidebar</div>
+                <div class="h2">Document model</div>
+                <table class="fake-table">
+                  <tr><th>Layer</th><th>Ownership</th><th>Format</th></tr>
+                  <tr><td>Document</td><td>User folder</td><td>Markdown</td></tr>
+                  <tr><td>Preferences</td><td>App config</td><td>JSON</td></tr>
+                  <tr><td>Index</td><td>App cache</td><td>Rebuildable</td></tr>
+                </table>
+              </div>
+              <div class="floating-pin" style="left: 288px; top: 55px">1</div>
+              <div class="floating-pin" style="left: 624px; top: 18px">2</div>
+              <div class="floating-pin" style="left: 22px; top: 92px">3</div>
+              <div class="floating-pin" style="left: 510px; top: 392px">4</div>
+              <div class="floating-pin" style="left: 664px; top: 716px">5</div>
+              <div class="statusbar">
+                <span>● 已保存 &nbsp; | &nbsp; project-docs/product/architecture.md</span>
+                <span class="right"><span>1,284 字</span><span>86 行</span><span>Markdown</span></span>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">Default shell</div>
+        <h2>默认工作区</h2>
+        <ol>
+          <li><strong>原生菜单 + 统一命令</strong>菜单、快捷键、命令面板指向同一个命令 ID，不复制业务逻辑。</li>
+          <li><strong>命令入口</strong>顶部保留命令入口；`⌘K` 搜索动作，`⌘P` 搜索文件。</li>
+          <li><strong>四类侧栏</strong>文件、大纲、文档、搜索。默认显示文件树。</li>
+          <li><strong>直接编辑区</strong>没有预览分栏；排版本身就是编辑界面。</li>
+          <li><strong>状态栏</strong>保存状态、路径、字数、行数可点击打开统计。</li>
+        </ol>
+        <div class="decision"><strong>布局决策</strong>侧栏底部保留新建和源码模式入口；低频设置从顶部右侧进入，不挤占写作区。</div>
+      </aside>
+    </section>
+
+    <section class="stage" data-screen="quick-open">
+      <div>
+        <div class="caption"><i></i>02 / 快速打开</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar">
+              <div class="traffic"><i></i><i></i><i></i></div>
+              <div class="window-title">project-docs / architecture.md — Scribblemark</div>
+              <div class="window-tools">···</div>
+            </div>
+            <div class="menu-row">
+              <span class="selected">文件</span><span>编辑</span><span>段落</span><span>格式</span><span>视图</span><span>主题</span><span>帮助</span>
+            </div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand"><span class="brand-mark">S</span><span><strong>Scribblemark</strong><small>project-docs</small></span></div>
+              <div class="command"><span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd></div>
+              <div class="top-actions"><span class="save-pill"><i></i>已保存</span><button class="mini-button">导出</button><button class="icon-button">◐</button><button class="mini-button">EN</button><button class="icon-button">⚙</button></div>
+            </div>
+          </div>
+          <div class="body-grid">
+            <aside class="sidebar">
+              <div class="side-tabs"><div class="side-tab active">文件</div><div class="side-tab">大纲</div><div class="side-tab">文档</div><div class="side-tab">搜索</div></div>
+              <div class="workspace-label"><span>project-docs</span><span>＋</span></div>
+              <div class="tree">
+                <div class="tree-row"><span class="tree-icon">▾</span> guides</div>
+                <div class="tree-row child"><span class="tree-icon">M↓</span> writing.md</div>
+                <div class="tree-row child"><span class="tree-icon">M↓</span> shortcuts.md</div>
+                <div class="tree-row"><span class="tree-icon">▾</span> product</div>
+                <div class="tree-row child active"><span class="tree-icon">M↓</span> architecture.md</div>
+                <div class="tree-row child"><span class="tree-icon">M↓</span> roadmap.md</div>
+              </div>
+              <div class="side-footer"><span>＋ 新建文件</span><span>‹ &nbsp; &lt;/&gt;</span></div>
+            </aside>
+            <main class="editor">
+              <div class="paper">
+                <div class="h1">Local-first writing, without the friction</div>
+                <div class="h2">Working principles</div>
+                <p>Every document is a plain file. The app should make the path, save state and workspace boundary visible without competing with the writing.</p>
+                <div class="quote">The interface should disappear so the writing can stay.</div>
+                <div class="h2">Command surface</div>
+                <p>Search both files and commands from one entry point.</p>
+              </div>
+              <div class="overlay">
+                <div class="palette">
+                  <div class="palette-input"><span>⌕</span><strong>run</strong><span style="margin-left:auto;color:#929888">Esc 关闭</span></div>
+                  <div class="palette-section">最近文件</div>
+                  <div class="palette-row"><span class="palette-icon">MD</span><span><strong>running-notes.md</strong><br /><span class="path">project-docs / running-notes.md</span></span><span class="shortcut">↵</span></div>
+                  <div class="palette-row active"><span class="palette-icon">MD</span><span><strong>runbooks / redis.md</strong><br /><span class="path">project-docs / runbooks / redis.md</span></span><span class="shortcut">↵</span></div>
+                  <div class="palette-section">命令</div>
+                  <div class="palette-row"><span class="palette-icon">⌘</span><span><strong>运行命令：打开文件夹</strong><br /><span class="path">文件 · Open Folder</span></span><span class="shortcut">⌘ ⇧ O</span></div>
+                  <div class="palette-row"><span class="palette-icon">⌘</span><span><strong>运行命令：切换源码模式</strong><br /><span class="path">视图 · Source Code Mode</span></span><span class="shortcut">⌘ /</span></div>
+                  <div class="palette-section">工作区文件</div>
+                  <div class="palette-row"><span class="palette-icon">MD</span><span><strong>runtime-notes.md</strong><br /><span class="path">project-docs / runtime-notes.md</span></span><span class="shortcut">↵</span></div>
+                </div>
+              </div>
+              <div class="floating-pin" style="left: 625px; top: 104px">1</div>
+              <div class="floating-pin" style="left: 620px; top: 214px">2</div>
+              <div class="statusbar"><span>● 已保存 &nbsp; | &nbsp; project-docs/product/architecture.md</span><span class="right"><span>1,284 字</span><span>86 行</span><span>Markdown</span></span></div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">Quick open</div>
+        <h2>文件与命令统一入口</h2>
+        <ol>
+          <li><strong>单输入框</strong>输入普通关键词优先查文件；输入 `>` 只查命令。</li>
+          <li><strong>结果分组</strong>最近文件、命令、工作区文件，避免把不同对象混在一起。</li>
+          <li><strong>路径上下文</strong>同名文件用相对路径区分，回车打开。</li>
+        </ol>
+        <div class="decision"><strong>键盘规则</strong>↑/↓ 移动，Enter 确认，Esc 关闭；最近文件记录写入应用配置，不修改 Markdown。</div>
+      </aside>
+    </section>
+
+    <section class="stage" data-screen="find-replace">
+      <div>
+        <div class="caption"><i></i>03 / 查找与替换</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><div class="window-title">project-docs / architecture.md — Scribblemark</div><div class="window-tools">···</div></div>
+            <div class="menu-row"><span>文件</span><span class="selected">编辑</span><span>段落</span><span>格式</span><span>视图</span><span>主题</span><span>帮助</span></div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand"><span class="brand-mark">S</span><span><strong>Scribblemark</strong><small>project-docs</small></span></div>
+              <div class="command"><span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd></div>
+              <div class="top-actions"><span class="save-pill"><i></i>已保存</span><button class="mini-button">导出</button><button class="icon-button">◐</button><button class="mini-button">EN</button><button class="icon-button">⚙</button></div>
+            </div>
+          </div>
+          <div class="body-grid">
+            <aside class="sidebar">
+              <div class="side-tabs"><div class="side-tab active">文件</div><div class="side-tab">大纲</div><div class="side-tab">文档</div><div class="side-tab">搜索</div></div>
+              <div class="workspace-label"><span>project-docs</span><span>＋</span></div>
+              <div class="tree"><div class="tree-row"><span class="tree-icon">▾</span> guides</div><div class="tree-row child"><span class="tree-icon">M↓</span> writing.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> shortcuts.md</div><div class="tree-row"><span class="tree-icon">▾</span> product</div><div class="tree-row child active"><span class="tree-icon">M↓</span> architecture.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> roadmap.md</div></div>
+              <div class="side-footer"><span>＋ 新建文件</span><span>‹ &nbsp; &lt;/&gt;</span></div>
+            </aside>
+            <main class="editor">
+              <div class="paper">
+                <div class="h1">Local-first writing, without the friction</div>
+                <div class="h2">Working principles</div>
+                <p>Every document is a plain file. The app should make the path, save state and workspace boundary visible without competing with the writing.</p>
+                <p>Keep the <span class="mark">path</span> visible. Keep the <span class="mark">path</span> portable. Keep the <span class="mark">path</span> within the active workspace.</p>
+                <div class="quote">The interface should disappear so the writing can stay.</div>
+                <div class="h2">Command surface</div>
+                <p>Search both files and commands from one entry point. Use commands as the source of truth.</p>
+                <div class="code">command: "view.sourceMode"<br />shortcut: "Mod+/"<br />state: "browser | tauri"</div>
+              </div>
+              <div class="findbar">
+                <div class="find-row"><span class="find-input">path</span><span class="find-count">3 / 12</span><button class="mini-button" style="height:24px">↑</button><button class="mini-button" style="height:24px">↓</button><span class="toggle on">Aa</span><span class="toggle">|ab|</span><span class="toggle">.*</span><span style="color:#929888;font-size:11px">×</span></div>
+                <div class="find-row"><span class="find-input" style="color:#929888">替换为 workspace</span><button class="mini-button" style="height:24px">替换</button><button class="mini-button" style="height:24px">全部</button></div>
+              </div>
+              <div class="floating-pin" style="left: 608px; top: 102px">1</div>
+              <div class="statusbar"><span>● 未保存 &nbsp; | &nbsp; project-docs/product/architecture.md</span><span class="right"><span>1,284 字</span><span>86 行</span><span>Markdown</span></span></div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">Find / replace</div>
+        <h2>编辑器内浮层</h2>
+        <ol>
+          <li><strong>不离开正文</strong>`⌘F` 打开查找，`⌘⌥F` 展开替换行。</li>
+          <li><strong>明确命中状态</strong>显示当前第几个命中；支持大小写、全词和正则。</li>
+          <li><strong>可撤销</strong>替换使用编辑器事务，单次和全部替换都可撤销。</li>
+        </ol>
+        <div class="decision"><strong>决策</strong>不使用 WebView 原生查找栏；这样 API、快捷键和浏览器演示保持一致。</div>
+      </aside>
+    </section>
+
+    <section class="stage" data-screen="search-sidebar">
+      <div>
+        <div class="caption"><i></i>04 / 侧栏搜索</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><div class="window-title">project-docs / architecture.md — Scribblemark</div><div class="window-tools">···</div></div>
+            <div class="menu-row"><span>文件</span><span>编辑</span><span>段落</span><span>格式</span><span class="selected">视图</span><span>主题</span><span>帮助</span></div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand"><span class="brand-mark">S</span><span><strong>Scribblemark</strong><small>project-docs</small></span></div>
+              <div class="command"><span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd></div>
+              <div class="top-actions"><span class="save-pill"><i></i>已保存</span><button class="mini-button">导出</button><button class="icon-button">◐</button><button class="mini-button">EN</button><button class="icon-button">⚙</button></div>
+            </div>
+          </div>
+          <div class="body-grid">
+            <aside class="sidebar">
+              <div class="side-tabs"><div class="side-tab">文件</div><div class="side-tab">大纲</div><div class="side-tab">文档</div><div class="side-tab active">搜索</div></div>
+              <div class="search-panel">
+                <div class="search-box"><span>⌕</span><span>redis</span><span style="margin-left:auto;color:#929888">⌘ ⇧ F</span></div>
+                <div class="search-summary">文件名匹配 · 4</div>
+                <div class="search-result active"><strong>redis-sentinel.md</strong><small>runbooks / redis-sentinel.md</small></div>
+                <div class="search-result"><strong>redis-retention.md</strong><small>runbooks / redis-retention.md</small></div>
+                <div class="search-result"><strong>redis-cluster.md</strong><small>notes / redis-cluster.md</small></div>
+                <div class="search-result"><strong>redis-backup.md</strong><small>notes / redis-backup.md</small></div>
+                <div class="future-note">v0.3：显示正文命中行、上下文片段和跳转位置。v0.2 先完成文件名搜索与最近文件。</div>
+              </div>
+            </aside>
+            <main class="editor">
+              <div class="paper">
+                <div class="h1">Redis runbook</div>
+                <p class="muted">Operations notes for internal Redis clusters.</p>
+                <div class="h2">Failover checks</div>
+                <p>Check sentinel quorum, current leader and replica lag before restarting any service.</p>
+                <div class="quote">Runbooks should be short enough to follow under pressure.</div>
+                <div class="h2">Open items</div>
+                <p>Keep credentials out of Markdown. Keep commands copyable. Keep the path visible.</p>
+              </div>
+              <div class="floating-pin" style="left: 28px; top: 78px">1</div>
+              <div class="floating-pin" style="left: 142px; top: 255px">2</div>
+              <div class="statusbar"><span>● 已保存 &nbsp; | &nbsp; project-docs/runbooks/redis-sentinel.md</span><span class="right"><span>842 字</span><span>54 行</span><span>Markdown</span></span></div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">Workspace search</div>
+        <h2>侧栏搜索</h2>
+        <ol>
+          <li><strong>搜索是独立视图</strong>与快速打开分离，适合持续筛选和浏览结果。</li>
+          <li><strong>结果带上下文</strong>目录 + 文件名，选中即打开；后续增加正文命中行。</li>
+          <li><strong>阶段清晰</strong>v0.2 文件/路径搜索，v0.3 全文搜索。</li>
+        </ol>
+        <div class="decision"><strong>结果策略</strong>文件名和路径优先；全文结果延后，避免首版引入索引一致性、增量更新和取消机制。</div>
+      </aside>
+    </section>
+
+    <section class="stage" data-screen="view-modes">
+      <div>
+        <div class="caption"><i></i>05 / 写作视图</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><div class="window-title">project-docs / architecture.md — Scribblemark</div><div class="window-tools">···</div></div>
+            <div class="menu-row"><span>文件</span><span>编辑</span><span>段落</span><span>格式</span><span class="selected">视图</span><span>主题</span><span>帮助</span></div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand"><span class="brand-mark">S</span><span><strong>Scribblemark</strong><small>project-docs</small></span></div>
+              <div class="command"><span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd></div>
+              <div class="top-actions"><span class="save-pill"><i></i>已保存</span><button class="mini-button">导出</button><button class="icon-button">◐</button><button class="mini-button">EN</button><button class="icon-button">⚙</button></div>
+            </div>
+          </div>
+          <div class="doc-grid">
+            <article class="mode-card">
+              <header class="mode-card__head">源码模式 <span>⌘ /</span></header>
+              <div class="mode-body source">
+                <span class="source-token"># Local-first writing</span><br /><br />
+                Every document is a plain file.<br /><br />
+                <span class="source-token">## Working principles</span><br /><br />
+                - Keep the file portable.<br />
+                - Keep the path visible.<br />
+                - Keep the interface quiet.<br /><br />
+                <span class="source-token">```ts</span><br />
+                export function save() { }<br />
+                <span class="source-token">```</span><span class="caret"></span>
+              </div>
+            </article>
+            <article class="mode-card">
+              <header class="mode-card__head">专注模式 <span>F8</span></header>
+              <div class="mode-body focus">
+                <h3>Local-first writing</h3>
+                <p>Every document is a plain file. The app should make the path, save state and workspace boundary visible.</p>
+                <p class="focus-line">Keep the writing surface quiet. Focus only on the paragraph being written, while the rest remains readable.</p>
+                <p>The interface should disappear so the writing can stay.</p>
+                <p>Search both files and commands from one entry point.</p>
+              </div>
+            </article>
+            <article class="mode-card">
+              <header class="mode-card__head">打字机模式 <span>F9</span></header>
+              <div class="mode-body typewriter-guide">
+                <h3>Local-first writing</h3>
+                <p>Every document is a plain file. The app should make the path, save state and workspace boundary visible.</p>
+                <p><strong>Keep the caret near the vertical center.</strong> The visible guide is only a wireframe helper, not a product decoration.</p>
+                <p>The interface should disappear so the writing can stay.</p>
+                <p>Search both files and commands from one entry point.</p>
+              </div>
+            </article>
+          </div>
+          <div class="floating-pin" style="left: 180px; top: 142px">1</div>
+          <div class="floating-pin" style="left: 518px; top: 142px">2</div>
+          <div class="floating-pin" style="left: 864px; top: 142px">3</div>
+          <div class="statusbar"><span>● 已保存 &nbsp; | &nbsp; project-docs/product/architecture.md</span><span class="right"><span>打字机模式：开</span><span>专注模式：开</span><span>Markdown</span></span></div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">Writing modes</div>
+        <h2>三种不打断写作的视图</h2>
+        <ol>
+          <li><strong>源码模式</strong>整篇切换为纯 Markdown，不做左右分栏；切换前保存序列化结果。</li>
+          <li><strong>专注模式</strong>弱化非当前段落，不隐藏内容；选区所在段落保持亮度。</li>
+          <li><strong>打字机模式</strong>输入后让光标回到垂直中部；用户手动滚动时暂停自动居中。</li>
+        </ol>
+        <div class="decision"><strong>兼容策略</strong>专注和打字机可以同时开启；源码模式与主题、缩放独立，不阻塞文档自动保存。</div>
+      </aside>
+    </section>
+
+    <section class="stage" data-screen="export-center">
+      <div>
+        <div class="caption"><i></i>06 / 导出中心</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><div class="window-title">project-docs / architecture.md — Scribblemark</div><div class="window-tools">···</div></div>
+            <div class="menu-row"><span class="selected">文件</span><span>编辑</span><span>段落</span><span>格式</span><span>视图</span><span>主题</span><span>帮助</span></div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand"><span class="brand-mark">S</span><span><strong>Scribblemark</strong><small>project-docs</small></span></div>
+              <div class="command"><span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd></div>
+              <div class="top-actions"><span class="save-pill"><i></i>已保存</span><button class="mini-button">导出</button><button class="icon-button">◐</button><button class="mini-button">EN</button><button class="icon-button">⚙</button></div>
+            </div>
+          </div>
+          <div class="body-grid">
+            <aside class="sidebar">
+              <div class="side-tabs"><div class="side-tab active">文件</div><div class="side-tab">大纲</div><div class="side-tab">文档</div><div class="side-tab">搜索</div></div>
+              <div class="workspace-label"><span>project-docs</span><span>＋</span></div>
+              <div class="tree"><div class="tree-row"><span class="tree-icon">▾</span> guides</div><div class="tree-row child"><span class="tree-icon">M↓</span> writing.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> shortcuts.md</div><div class="tree-row"><span class="tree-icon">▾</span> product</div><div class="tree-row child active"><span class="tree-icon">M↓</span> architecture.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> roadmap.md</div></div>
+              <div class="side-footer"><span>＋ 新建文件</span><span>‹ &nbsp; &lt;/&gt;</span></div>
+            </aside>
+            <main class="editor">
+              <div class="paper">
+                <div class="h1">Local-first writing, without the friction</div>
+                <div class="h2">Working principles</div>
+                <p>Every document is a plain file. The app should make the path, save state and workspace boundary visible without competing with the writing.</p>
+                <div class="quote">The interface should disappear so the writing can stay.</div>
+                <div class="h2">Command surface</div>
+                <p>Search both files and commands from one entry point.</p>
+              </div>
+              <div class="overlay" style="padding-top:0;place-items:center">
+                <div class="modal">
+                  <div class="modal-head">
+                    <div><div class="eyebrow">EXPORT</div><h2>导出当前文档</h2></div>
+                    <span class="close">×</span>
+                  </div>
+                  <div class="modal-body">
+                    <div class="format-grid">
+                      <div class="format-card active"><b>HTML</b><small>保留样式，适合分享和浏览器预览</small></div>
+                      <div class="format-card active"><b>PDF</b><small>使用原生打印对话框生成</small></div>
+                      <div class="format-card disabled"><b>DOCX</b><small>v0.3</small></div>
+                      <div class="format-card disabled"><b>EPUB</b><small>v0.4</small></div>
+                    </div>
+                    <div class="field"><label>输出位置</label><div class="field-box"><span>~/Documents/exports</span><span>更改…</span></div></div>
+                    <div class="field"><label>文件名</label><div class="field-box"><span>architecture</span><span>.html</span></div></div>
+                    <div class="setting-strip"><span>导出后打开结果文件夹</span><span class="toggle-pill"></span></div>
+                  </div>
+                  <div class="modal-foot"><button class="button">取消</button><button class="button primary">导出 HTML</button></div>
+                </div>
+              </div>
+              <div class="floating-pin" style="left: 402px; top: 203px">1</div>
+              <div class="floating-pin" style="left: 480px; top: 435px">2</div>
+              <div class="statusbar"><span>● 已保存 &nbsp; | &nbsp; project-docs/product/architecture.md</span><span class="right"><span>1,284 字</span><span>86 行</span><span>Markdown</span></span></div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">Output</div>
+        <h2>导出中心</h2>
+        <ol>
+          <li><strong>格式卡片</strong>一眼看到可用格式和阶段；不可用格式不隐藏，但明确标注版本。</li>
+          <li><strong>路径和文件名</strong>在导出前完整可见，避免“点完才知道导到哪里”。</li>
+          <li><strong>完成后可定位</strong>导出成功提供打开文件夹，不用再猜路径。</li>
+        </ol>
+        <div class="decision"><strong>首版范围</strong>HTML 走现有序列化；PDF 走原生打印；DOCX/EPUB 仅展示计划，不伪装为已实现。</div>
+      </aside>
+    </section>
+
+    <section class="stage" data-screen="file-properties">
+      <div>
+        <div class="caption"><i></i>07 / 文档属性与文件操作</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><div class="window-title">project-docs / architecture.md — Scribblemark</div><div class="window-tools">···</div></div>
+            <div class="menu-row"><span class="selected">文件</span><span>编辑</span><span>段落</span><span>格式</span><span>视图</span><span>主题</span><span>帮助</span></div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand"><span class="brand-mark">S</span><span><strong>Scribblemark</strong><small>project-docs</small></span></div>
+              <div class="command"><span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd></div>
+              <div class="top-actions"><span class="save-pill"><i></i>已保存</span><button class="mini-button">导出</button><button class="icon-button">◐</button><button class="mini-button">EN</button><button class="icon-button">⚙</button></div>
+            </div>
+          </div>
+          <div class="body-grid">
+            <aside class="sidebar">
+              <div class="side-tabs"><div class="side-tab active">文件</div><div class="side-tab">大纲</div><div class="side-tab">文档</div><div class="side-tab">搜索</div></div>
+              <div class="workspace-label"><span>project-docs</span><span>＋</span></div>
+              <div class="tree"><div class="tree-row"><span class="tree-icon">▾</span> guides</div><div class="tree-row child"><span class="tree-icon">M↓</span> writing.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> shortcuts.md</div><div class="tree-row"><span class="tree-icon">▾</span> product</div><div class="tree-row child active"><span class="tree-icon">M↓</span> architecture.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> roadmap.md</div></div>
+              <div class="side-footer"><span>＋ 新建文件</span><span>‹ &nbsp; &lt;/&gt;</span></div>
+            </aside>
+            <main class="editor">
+              <div class="paper">
+                <div class="h1">Local-first writing, without the friction</div>
+                <div class="h2">Working principles</div>
+                <p>Every document is a plain file. The app should make the path, save state and workspace boundary visible without competing with the writing.</p>
+                <div class="quote">The interface should disappear so the writing can stay.</div>
+              </div>
+              <div class="overlay" style="background:rgba(37,42,32,0.1);backdrop-filter:none"></div>
+              <aside class="sheet">
+                <div class="sheet-head"><div><div class="eyebrow">DOCUMENT</div><h2>文档属性</h2></div><span style="color:#929888">×</span></div>
+                <div class="sheet-section">
+                  <div class="prop-row"><span>文件名</span><span>architecture.md</span></div>
+                  <div class="prop-row"><span>路径</span><span>product/architecture.md</span></div>
+                  <div class="prop-row"><span>大小</span><span>18.6 KB</span></div>
+                  <div class="prop-row"><span>创建时间</span><span>2026-11-24 09:18</span></div>
+                  <div class="prop-row"><span>修改时间</span><span>2026-12-01 10:42</span></div>
+                  <div class="prop-row"><span>编码</span><span>UTF-8</span></div>
+                </div>
+                <div class="sheet-section">
+                  <button class="action-row">在文件管理器中显示</button>
+                  <button class="action-row">在侧边栏中定位</button>
+                  <button class="action-row">移动到…</button>
+                </div>
+                <div class="sheet-section" style="border-bottom:0">
+                  <button class="action-row danger">移入废纸篓…</button>
+                  <p style="margin:8px 2px 0;color:#929888;font-size:8px;line-height:1.55">默认进入系统废纸篓，可在系统中恢复。</p>
+                </div>
+              </aside>
+              <div class="floating-pin" style="left: 914px; top: 182px">1</div>
+              <div class="floating-pin" style="left: 932px; top: 472px">2</div>
+              <div class="statusbar"><span>● 已保存 &nbsp; | &nbsp; project-docs/product/architecture.md</span><span class="right"><span>1,284 字</span><span>86 行</span><span>Markdown</span></span></div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">File safety</div>
+        <h2>属性与文件操作</h2>
+        <ol>
+          <li><strong>属性面板</strong>路径、大小、时间、编码集中显示，不从正文另开页面。</li>
+          <li><strong>操作分层</strong>定位、移动是普通动作；删除独立、危险色、单独确认。</li>
+          <li><strong>可恢复</strong>删除默认进入系统废纸篓，不直接永久删除。</li>
+        </ol>
+        <div class="decision"><strong>安全边界</strong>移动只能选择当前工作区内的目录；另存为通过原生保存对话框显式授权目标路径。</div>
+      </aside>
+    </section>
+
+    <section class="stage" data-screen="settings-themes">
+      <div>
+        <div class="caption"><i></i>08 / 主题与设置</div>
+        <div class="window">
+          <div class="window-top">
+            <div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><div class="window-title">project-docs / architecture.md — Scribblemark</div><div class="window-tools">···</div></div>
+            <div class="menu-row"><span>文件</span><span>编辑</span><span>段落</span><span>格式</span><span>视图</span><span class="selected">主题</span><span>帮助</span></div>
+            <div class="topbar">
+              <button class="icon-button">☰</button>
+              <div class="brand"><span class="brand-mark">S</span><span><strong>Scribblemark</strong><small>project-docs</small></span></div>
+              <div class="command"><span>⌕</span><span>搜索命令或文件</span><kbd>⌘ K</kbd></div>
+              <div class="top-actions"><span class="save-pill"><i></i>已保存</span><button class="mini-button">导出</button><button class="icon-button">◐</button><button class="mini-button">EN</button><button class="icon-button">⚙</button></div>
+            </div>
+          </div>
+          <div class="body-grid">
+            <aside class="sidebar">
+              <div class="side-tabs"><div class="side-tab active">文件</div><div class="side-tab">大纲</div><div class="side-tab">文档</div><div class="side-tab">搜索</div></div>
+              <div class="workspace-label"><span>project-docs</span><span>＋</span></div>
+              <div class="tree"><div class="tree-row"><span class="tree-icon">▾</span> guides</div><div class="tree-row child"><span class="tree-icon">M↓</span> writing.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> shortcuts.md</div><div class="tree-row"><span class="tree-icon">▾</span> product</div><div class="tree-row child active"><span class="tree-icon">M↓</span> architecture.md</div><div class="tree-row child"><span class="tree-icon">M↓</span> roadmap.md</div></div>
+              <div class="side-footer"><span>＋ 新建文件</span><span>‹ &nbsp; &lt;/&gt;</span></div>
+            </aside>
+            <main class="editor">
+              <div class="paper">
+                <div class="h1">Local-first writing, without the friction</div>
+                <div class="h2">Working principles</div>
+                <p>Every document is a plain file. The app should make the path, save state and workspace boundary visible without competing with the writing.</p>
+                <div class="quote">The interface should disappear so the writing can stay.</div>
+              </div>
+              <div class="overlay" style="padding-top:0;place-items:center">
+                <div class="settings">
+                  <nav class="settings-nav">
+                    <h2>设置</h2>
+                    <div class="active">外观</div>
+                    <div>编辑器</div>
+                    <div>快捷键</div>
+                    <div>语言与地区</div>
+                    <div>关于</div>
+                  </nav>
+                  <section class="settings-content">
+                    <h3>外观</h3>
+                    <p>选择内置主题，或使用自定义 CSS 做进一步调整。</p>
+                    <div class="theme-grid">
+                      <div class="theme-card active"><div class="theme-preview light"><b>Paper</b><i></i><i></i><i style="width:58%"></i></div><div class="theme-card__name"><span>Paper</span><span>当前</span></div></div>
+                      <div class="theme-card"><div class="theme-preview dark"><b>Graphite</b><i></i><i></i><i style="width:58%"></i></div><div class="theme-card__name"><span>Graphite</span><span>内置</span></div></div>
+                      <div class="theme-card"><div class="theme-preview paper"><b>Newsprint</b><i></i><i></i><i style="width:58%"></i></div><div class="theme-card__name"><span>Newsprint</span><span>内置</span></div></div>
+                      <div class="theme-card"><div class="theme-preview forest"><b>Forest</b><i></i><i></i><i style="width:58%"></i></div><div class="theme-card__name"><span>Forest</span><span>内置</span></div></div>
+                      <div class="theme-card"><div class="theme-preview slate"><b>Slate</b><i></i><i></i><i style="width:58%"></i></div><div class="theme-card__name"><span>Slate</span><span>内置</span></div></div>
+                      <div class="theme-card"><div class="theme-preview newsprint"><b>Minimal</b><i></i><i></i><i style="width:58%"></i></div><div class="theme-card__name"><span>Minimal</span><span>内置</span></div></div>
+                    </div>
+                    <div class="setting-strip"><span>自定义 CSS</span><span style="color:#929888;font-family:SFMono-Regular,Menlo,monospace;font-size:8px">打开编辑器 →</span></div>
+                  </section>
+                </div>
+              </div>
+              <div class="floating-pin" style="left: 254px; top: 182px">1</div>
+              <div class="floating-pin" style="left: 500px; top: 314px">2</div>
+              <div class="floating-pin" style="left: 500px; top: 458px">3</div>
+              <div class="statusbar"><span>● 已保存 &nbsp; | &nbsp; project-docs/product/architecture.md</span><span class="right"><span>主题：Paper</span><span>1,284 字</span><span>Markdown</span></span></div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <div class="tag">Appearance</div>
+        <h2>主题与设置</h2>
+        <ol>
+          <li><strong>设置用模态面板</strong>不把偏好和正文混在一起，Esc 关闭并保存已确认项。</li>
+          <li><strong>主题卡片</strong>用真实排版缩略预览，切换即时生效，不需要重启。</li>
+          <li><strong>高级入口</strong>自定义 CSS 保留为高级设置；未来支持主题文件导入导出。</li>
+        </ol>
+        <div class="decision"><strong>安全边界</strong>主题只允许 CSS token，不允许脚本或远程资源；语言切换后菜单和设置同步重建。</div>
+      </aside>
+    </section>
+
+    <script>
+      const screen = new URLSearchParams(location.search).get("screen");
+      if (screen) {
+        document.body.classList.add("is-single");
+        document.querySelectorAll(".stage").forEach((stage) => {
+          if (stage.dataset.screen === screen) {
+            stage.classList.add("is-target");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

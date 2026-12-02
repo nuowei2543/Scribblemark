@@ -5,8 +5,10 @@ Scribblemark is a Typora-inspired Markdown writing app for developers and writer
 ## Repository structure
 
 - `docs/product-architecture.md` — product architecture and technology stack.
-- `preview/` — static website preview.
-- `app/` — first local writing version of the Markdown editor.
+- `preview/` — static product website, deployed to GitHub Pages.
+- `app/` — lightweight static editor prototype retained for interaction history.
+- `desktop/` — formal Tauri 2 + React + TypeScript desktop application.
+- `docs/v0.2/` — v0.2 interaction design, wireframes, shortcut map, and technical breakdown.
 
 ## Local preview
 
@@ -41,3 +43,20 @@ The site deploys automatically from `main` through `.github/workflows/deploy-pag
 After GitHub Pages is enabled with **Source: GitHub Actions**, open:
 
 https://nuowei2543.github.io/Scribblemark/
+
+The GitHub Pages deployment remains unchanged and serves the static site from `preview/`.
+The workflow also builds the desktop frontend into `preview/app/`, so the direct-editing browser demo is available at `/app/`.
+
+## Desktop application
+
+The formal desktop project lives in `desktop/`. It uses Tauri 2, React, TypeScript, TipTap/ProseMirror, CodeMirror 6, Zustand, and Rust file-system commands.
+
+The v0.2 core slice includes native application menus, Recent Files and Recent Workspaces submenus, external file watching with conflict recovery, the full file lifecycle (Save As, rename, move, Trash, reveal, properties, close, quit), four sidebar views, quick open, unified command routing, find and replace, whole-document statistics, source/focus/typewriter modes, task lists, and complete Chinese/English UI copy.
+
+```bash
+cd desktop
+pnpm install
+pnpm tauri:dev
+```
+
+See `desktop/README.md` for prerequisites, browser fallback, build commands, and current scope.

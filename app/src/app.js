@@ -1,7 +1,6 @@
 import { parseOutline, renderMarkdown } from "./markdown.js";
 import { Workspace, loadSampleWorkspace, persistSampleWorkspace, supportsFileSystem } from "./workspace.js";
 
-const editor = document.querySelector("#editor");
 const preview = document.querySelector("#preview");
 const filesPanel = document.querySelector("#files-panel");
 const outlinePanel = document.querySelector("#outline-panel");
@@ -26,7 +25,6 @@ function getCurrentFile() {
 
 function setCurrentFile(file) {
   currentFileId = file?.id || null;
-  editor.value = file?.content || "";
   statusPath.textContent = file?.path || "No document";
   render();
   renderFiles();
@@ -57,7 +55,7 @@ function renderFiles() {
 
 function renderOutline() {
   outlinePanel.innerHTML = "";
-  const outline = parseOutline(editor.value);
+  const outline = parseOutline(getCurrentFile()?.content || "");
   if (!outline.length) {
     outlinePanel.innerHTML = `<div class="empty">No headings yet.</div>`;
     return;
@@ -77,12 +75,14 @@ function renderOutline() {
 }
 
 function renderPreview() {
-  preview.innerHTML = renderMarkdown(editor.value);
+  const content = getCurrentFile()?.content || "";
+  preview.innerHTML = renderMarkdown(content);
 }
 
 function updateStatus() {
   const file = getCurrentFile();
-  const words = editor.value.trim() ? editor.value.trim().split(/\s+/).length : 0;
+  const content = getCurrentFile()?.content || "";
+  const words = content.trim() ? content.trim().split(/\s+/).length : 0;
   statusCount.textContent = `${words} words`;
   statusSave.textContent = file && file.content !== file.savedContent ? "Unsaved" : "Saved";
 }
@@ -144,7 +144,7 @@ function exportPdf() {
 async function saveCurrent() {
   const file = getCurrentFile();
   if (!file) return;
-  await workspace.save(file, editor.value);
+  await workspace.save(file, file.content);
   updateStatus();
   renderFiles();
 }
@@ -280,21 +280,6 @@ document.querySelector("#clear-css").addEventListener("click", () => {
 commandSearch.addEventListener("input", () => renderCommands(commandSearch.value));
 
 fileInput.addEventListener("change", readFallbackFiles);
-
-editor.addEventListener("input", () => {
-  const file = getCurrentFile();
-  if (!file) return;
-  file.content = editor.value;
-  scheduleRender();
-  updateStatus();
-});
-
-editor.addEventListener("keydown", event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
-    event.preventDefault();
-    saveCurrent();
-  }
-});
 
 document.addEventListener("keydown", event => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {

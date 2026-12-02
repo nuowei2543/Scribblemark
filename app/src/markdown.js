@@ -142,31 +142,34 @@ export function parseMarkdown(source) {
 
 export function renderMarkdown(source) {
   const { blocks } = parseMarkdown(source);
-  return blocks.map(block => {
+  return blocks.map((block, blockIndex) => {
+    const isActive = false;
+    const activeAttribute = ` data-block="${blockIndex}"`;
     switch (block.type) {
       case "heading": {
         const tag = `h${block.level}`;
-        return `<${tag} id="${block.id}">${renderInline(block.text)}</${tag}>`;
+        return `<${tag} id="${block.id}"${activeAttribute}>${renderInline(block.text)}</${tag}>`;
       }
       case "paragraph":
-        return `<p>${renderInline(block.raw).replace(/\n/g, "<br>")}</p>`;
+        return `<p${activeAttribute}>${renderInline(block.raw).replace(/\n/g, "<br>")}</p>`;
       case "quote":
-        return `<blockquote>${renderInline(block.raw).replace(/\n/g, "<br>")}</blockquote>`;
+        return `<blockquote${activeAttribute}>${renderInline(block.raw).replace(/\n/g, "<br>")}</blockquote>`;
       case "hr":
-        return "<hr>";
+        return `<hr${activeAttribute}>`;
       case "code":
-        return `<pre><code${block.language ? ` data-language="${escapeHtml(block.language)}"` : ""}>${escapeHtml(block.raw)}</code></pre>`;
+        return `<pre${activeAttribute}><code${block.language ? ` data-language="${escapeHtml(block.language)}"` : ""}>${escapeHtml(block.raw)}</code></pre>`;
       case "list": {
         const tag = block.ordered ? "ol" : "ul";
-        return `<${tag}>${block.items.map(item => `<li>${renderInline(item)}</li>`).join("")}</${tag}>`;
+        return `<${tag}${activeAttribute}>${block.items.map(item => `<li>${renderInline(item)}</li>`).join("")}</${tag}>`;
       }
       case "table":
-        return `<table><thead><tr>${block.header.map(cell => `<th>${renderInline(cell)}</th>`).join("")}</tr></thead><tbody>${block.rows.map(row => `<tr>${row.map(cell => `<td>${renderInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        return `<table${activeAttribute}><thead><tr>${block.header.map(cell => `<th>${renderInline(cell)}</th>`).join("")}</tr></thead><tbody>${block.rows.map(row => `<tr>${row.map(cell => `<td>${renderInline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
       default:
         return "";
     }
   }).join("");
 }
+
 
 export function parseOutline(source) {
   return parseMarkdown(source).blocks
