@@ -150,6 +150,16 @@ jobs:
           pattern: scribblemark-*
           path: release-assets
           merge-multiple: true
+      - name: Flatten installers
+        run: |
+          set -euo pipefail
+          find release-assets -type f \
+            \( -name '*.dmg' -o -name '*.exe' -o -name '*.msi' \) \
+            -print0 |
+            while IFS= read -r -d '' file; do
+              mv "$file" "release-assets/$(basename "$file")"
+            done
+          find release-assets -mindepth 1 -type d -empty -delete
       - name: Generate SHA256 checksums
         run: |
           set -euo pipefail
