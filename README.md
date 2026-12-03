@@ -60,3 +60,15 @@ pnpm tauri:dev
 ```
 
 See `desktop/README.md` for prerequisites, browser fallback, build commands, and current scope.
+
+## Desktop platforms
+
+| Platform | Architecture | Package |
+| --- | --- | --- |
+| macOS 10.15+ | Apple Silicon (`aarch64`) | `.dmg` |
+| macOS 10.15+ | Intel (`x86_64` / amd64) | `.dmg` |
+| Windows 10/11 | x64 (`x86_64` / amd64) | NSIS `.exe`, MSI `.msi` |
+
+The desktop release workflow builds all three targets on GitHub Actions and publishes the installers with `SHA256SUMS.txt`. Download builds from the [GitHub Releases](https://github.com/nuowei2543/Scribblemark/releases) page.
+
+Current macOS packages are ad-hoc signed and Windows packages are unsigned. The release notes include Gatekeeper, SmartScreen, and WebView2 requirements.

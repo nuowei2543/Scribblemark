@@ -19,6 +19,18 @@ The formal desktop application for Scribblemark. It uses a direct-editing Markdo
 
 The production bundle is local-first. The only runtime network capability currently allowed by the CSP is the local Tauri IPC channel and the Vite development server.
 
+## Supported Platforms
+
+| Platform | Architecture | Package |
+| --- | --- | --- |
+| macOS 10.15+ | Apple Silicon (`aarch64`) | `.dmg` |
+| macOS 10.15+ | Intel (`x86_64` / amd64) | `.dmg` |
+| Windows 10/11 | x64 (`x86_64` / amd64) | NSIS `.exe`, MSI `.msi` |
+
+Windows builds require the Microsoft Edge WebView2 Runtime and Rust's MSVC toolchain. The NSIS installer can download the WebView2 bootstrapper when the machine is online; offline deployments should preinstall WebView2.
+
+The current release pipeline produces ad-hoc signed, unnotarized macOS packages and unsigned Windows packages. See the latest release notes for Gatekeeper and SmartScreen instructions.
+
 ## Structure
 
 ```text
@@ -46,7 +58,7 @@ desktop/
 - Rust stable
 - macOS: Xcode Command Line Tools
 - Linux: the system packages required by Tauri 2
-- Windows: WebView2 and the Rust MSVC toolchain
+- Windows 10/11 x64: WebView2 and the Rust MSVC toolchain
 
 ## Develop
 
@@ -69,6 +81,41 @@ Build a platform bundle:
 ```bash
 pnpm tauri:build
 ```
+
+Explicit target builds:
+
+```bash
+# macOS Apple Silicon
+pnpm tauri build --target aarch64-apple-darwin --bundles dmg
+
+# macOS Intel
+pnpm tauri build --target x86_64-apple-darwin --bundles dmg
+
+# Windows x64
+pnpm tauri build --target x86_64-pc-windows-msvc --bundles nsis,msi
+```
+
+## Continuous Integration
+
+`.github/workflows/desktop-ci.yml` runs:
+
+- Frontend TypeScript and Vite build on Ubuntu.
+- Native Rust tests and Tauri release compilation on Windows x64, macOS Intel, and macOS Apple Silicon.
+
+The native matrix uses `windows-latest`, `macos-15-intel`, and `macos-15`. The two macOS labels are important: GitHub's `macos-15` runner is arm64, while Intel builds require `macos-15-intel`.
+
+## Release
+
+Pushing a semantic tag that matches `desktop/src-tauri/tauri.conf.json` triggers `.github/workflows/desktop-release.yml`:
+
+```bash
+git tag v0.2.1
+git push origin v0.2.1
+```
+
+The workflow builds all three platforms, uploads their installers to the GitHub Release, and adds a cross-platform `SHA256SUMS.txt`. It also supports manual reruns for an existing tag. A matching `docs/releases/v<version>.md` file is required.
+
+Release notes are written to `docs/releases/`. The workflow will not publish if the tag, Tauri version, or notes file disagree.
 
 ## File Safety
 

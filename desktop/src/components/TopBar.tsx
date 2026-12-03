@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Copy } from "../i18n";
+import { formatShortcut } from "../lib/platform";
 import type { Language, SaveState, Theme } from "../types";
 import { Icon } from "./Icon";
 
@@ -71,7 +72,7 @@ export function TopBar({
         <button
           className="icon-button"
           type="button"
-          title={`${copy.toggleSidebar} (${copy.shortcutSidebar})`}
+          title={`${copy.toggleSidebar} (${formatShortcut(copy.shortcutSidebar)})`}
           aria-label={copy.toggleSidebar}
           onClick={onToggleSidebar}
         >
@@ -93,7 +94,7 @@ export function TopBar({
       >
         <Icon name="search" size={15} />
         <span>{copy.commandButton}</span>
-        <kbd>{copy.shortcutCommands}</kbd>
+        <kbd>{formatShortcut(copy.shortcutCommands)}</kbd>
       </button>
 
       <div className="topbar__actions">

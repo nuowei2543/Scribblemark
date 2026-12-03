@@ -6,6 +6,7 @@ import type {
   SaveState,
   Theme
 } from "../types";
+import { isMacPlatform } from "./platform";
 
 export interface NativeMenuState {
   hasDocument: boolean;
@@ -64,11 +65,6 @@ function submenu(
   children: NativeMenuSpec[]
 ): NativeMenuSpec {
   return { kind: "submenu", label, children };
-}
-
-function isMacPlatform(): boolean {
-  const platform = navigator.platform ?? "";
-  return /mac/i.test(platform) || /macintosh/i.test(navigator.userAgent);
 }
 
 function recentId(prefix: string, path: string): string {

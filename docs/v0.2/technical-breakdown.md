@@ -838,8 +838,8 @@ interface ThemeDefinition {
 | --- | --- |
 | 代码质量 | `pnpm build`、前端测试、Rust 测试、`git diff --check` 全部通过 |
 | 依赖 | `pnpm-lock.yaml` 冻结安装成功；新增依赖只进入预期 chunk |
-| 构建 | macOS debug `.app` 成功启动；Windows 生产构建产物成功生成 |
-| CI | `desktop-ci.yml` 覆盖前端构建；Windows 构建至少覆盖 `tauri build --no-bundle`，后续再扩展安装包 |
+| 构建 | macOS Intel/Apple Silicon `.dmg` 与 Windows x64 NSIS/MSI 均成功生成 |
+| CI | `desktop-ci.yml` 覆盖前端构建；Windows x64、macOS Intel、macOS Apple Silicon 均执行 Rust 测试和 Tauri release 编译 |
 | 菜单 | 中英文名称、快捷键、可用状态、勾选状态、错误提示全部一致 |
 | 文件 | 工作区内读取/保存/另存为/移动/删除；工作区外路径拒绝；删除进入废纸篓 |
 | 编辑器 | 直接编辑、撤销、重做、源码往返、查找替换、专注模式、打字机模式不破坏文档 |
@@ -852,11 +852,12 @@ interface ThemeDefinition {
 发布检查顺序：
 
 1. 本地测试和构建。
-2. Windows CI 构建和产物大小记录。
-3. macOS `.app` 手工启动回归。
-4. Pages 构建和逐屏线框验证。
-5. 产品文档、快捷键文档、帮助内容同步。
-6. 记录版本号、构建号、平台、测试结果和已知限制。
+2. 三平台 CI 编译和安装包生成。
+3. macOS Intel 与 Apple Silicon 手工启动回归。
+4. Windows 真机完成文件生命周期、监听、废纸篓和打印冒烟回归。
+5. Pages 构建和逐屏线框验证。
+6. 产品文档、快捷键文档、帮助内容同步。
+7. 记录版本号、构建号、平台、测试结果和已知限制。
 
 ## 17. 实施顺序
 
@@ -925,26 +926,44 @@ interface ThemeDefinition {
 ## 19. 开发完成定义
 
 - `pnpm build`、前端测试、Rust 测试通过。
-- macOS debug `.app` 本地构建一次，Windows 构建通过 GitHub Actions 完成并校验产物。
+- Windows x64、macOS Intel、macOS Apple Silicon 通过 GitHub Actions 完成 release 编译和安装包生成。
+- 可用的 macOS 真机完成 `.app` 启动冒烟；Windows 真机完成文件与菜单回归。
 - 所有 v0.2 菜单命令都有中英文、快捷键、可用状态和错误处理。
 - 命令面板、菜单、顶栏、快捷键不存在重复业务实现。
 - 文件操作边界测试全部通过。
 - GitHub Pages `/app/` 浏览器演示仍可运行。
 - 产品文档、快捷键文档和用户帮助与实现一致。
 
-## 20. Windows CI 构建方案
+## 20. 跨平台 CI 与 Release 构建方案
 
-v0.2 不要求本地 Windows 设备，先用 GitHub Actions 验证桌面前端和 Rust 链接：
+v0.2.1 起不再只验证前端，而是用 GitHub Actions 在目标平台上生成真实安装包：
 
-| 目标 | 内容 |
-| --- | --- |
-| 最小验证 | Windows runner 安装 Rust、Node 和 pnpm，执行 `pnpm install --frozen-lockfile` 与 `pnpm build` |
-| Rust 链接 | 执行 `cargo check --manifest-path desktop/src-tauri/Cargo.toml --all-targets` |
-| 桌面产物 | 执行 `pnpm tauri build --no-bundle`，校验 Windows 可执行文件生成 |
-| 后续安装包 | v0.3 再加入 NSIS/MSI bundle 和签名流程 |
+| 目标 | Runner | Target | 安装包 |
+| --- | --- | --- | --- |
+| Windows x64 | `windows-latest` | `x86_64-pc-windows-msvc` | NSIS `.exe`、MSI `.msi` |
+| macOS Intel | `macos-15-intel` | `x86_64-apple-darwin` | `.dmg` |
+| macOS Apple Silicon | `macos-15` | `aarch64-apple-darwin` | `.dmg` |
 
-CI 产物：
+`macos-15` 是 arm64 runner，Intel 必须使用 `macos-15-intel`。不要继续依赖已下线的 `macos-13` / `macos-14` 标签。
 
-- 上传 `src-tauri/target/release/scribblemark.exe`。
-- 记录可执行文件大小和 Rust/Node 版本。
+每个平台执行：
+
+```bash
+pnpm install --frozen-lockfile
+cargo test --manifest-path src-tauri/Cargo.toml --lib --target <target>
+pnpm tauri build --target <target> --no-bundle --ci
+```
+
+Release workflow 在推送与 `tauri.conf.json` 一致的 `v*` tag 时执行：
+
+```bash
+pnpm tauri build --target <target> --bundles <bundles> --ci
+```
+
+发布要求：
+
+- tag、`tauri.conf.json` 版本和 `docs/releases/v<version>.md` 三者一致。
+- macOS 使用 ad-hoc 签名；Windows 当前无代码签名。
+- 安装包统一上传到 GitHub Release，并生成 `SHA256SUMS.txt`。
+- CI 通过不等于真机验收；Windows 和 Intel Mac 仍需完成至少一轮手工冒烟。
 - 不上传本地文件路径或测试工作区内容。

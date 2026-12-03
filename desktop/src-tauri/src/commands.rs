@@ -12,6 +12,9 @@ use std::{
 use tauri::{AppHandle, State, WebviewWindow};
 use walkdir::{DirEntry, WalkDir};
 
+#[cfg(target_os = "windows")]
+use std::os::windows::process::CommandExt;
+
 use crate::watcher::WorkspaceWatcher;
 
 const MARKDOWN_EXTENSIONS: [&str; 3] = ["md", "markdown", "txt"];
@@ -101,7 +104,17 @@ fn should_skip(entry: &DirEntry) -> bool {
 }
 
 fn display_path(path: &Path) -> String {
-    path.to_string_lossy().into_owned()
+    let display = path.to_string_lossy();
+    #[cfg(target_os = "windows")]
+    {
+        if let Some(rest) = display.strip_prefix(r"\\?\UNC\") {
+            return format!(r"\\{rest}");
+        }
+        if let Some(rest) = display.strip_prefix(r"\\?\") {
+            return rest.to_string();
+        }
+    }
+    display.into_owned()
 }
 
 fn relative_path(root: &Path, path: &Path) -> String {
@@ -221,6 +234,10 @@ fn normalized_file_name(name: &str) -> Result<String, String> {
     if trimmed.contains('/') || trimmed.contains('\\') {
         return Err("File names cannot contain path separators.".to_string());
     }
+    if trimmed.chars().any(char::is_control) {
+        return Err("invalidName".to_string());
+    }
+    validate_platform_file_name(trimmed)?;
 
     let has_markdown_extension = Path::new(trimmed)
         .extension()
@@ -237,6 +254,41 @@ fn normalized_file_name(name: &str) -> Result<String, String> {
     } else {
         Ok(format!("{trimmed}.md"))
     }
+}
+
+#[cfg(target_os = "windows")]
+fn validate_platform_file_name(name: &str) -> Result<(), String> {
+    const INVALID_CHARACTERS: [char; 9] = ['<', '>', ':', '"', '|', '?', '*', '/', '\\'];
+    const RESERVED_NAMES: [&str; 22] = [
+        "CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8",
+        "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+    ];
+
+    if name
+        .chars()
+        .any(|character| INVALID_CHARACTERS.contains(&character))
+        || name.ends_with(' ')
+        || name.ends_with('.')
+    {
+        return Err("invalidName".to_string());
+    }
+
+    let stem = name
+        .split('.')
+        .next()
+        .unwrap_or_default()
+        .trim_end_matches(' ')
+        .to_ascii_uppercase();
+    if RESERVED_NAMES.contains(&stem.as_str()) {
+        return Err("invalidName".to_string());
+    }
+
+    Ok(())
+}
+
+#[cfg(not(target_os = "windows"))]
+fn validate_platform_file_name(_name: &str) -> Result<(), String> {
+    Ok(())
 }
 
 fn target_markdown_path(path: &Path) -> Result<PathBuf, String> {
@@ -628,8 +680,9 @@ fn reveal_in_file_manager(path: &Path) -> Result<(), String> {
 
 #[cfg(target_os = "windows")]
 fn reveal_in_file_manager(path: &Path) -> Result<(), String> {
-    ProcessCommand::new("explorer")
-        .arg(format!("/select,{}", path.display()))
+    let mut command = ProcessCommand::new("explorer");
+    command.raw_arg(format!(r#"/select,"{}""#, display_path(path)));
+    command
         .spawn()
         .map(|_| ())
         .map_err(|error| format!("Could not reveal the file: {error}"))
@@ -711,6 +764,36 @@ mod tests {
         assert!(normalized_file_name("../notes").is_err());
         assert!(normalized_file_name("folder/notes.md").is_err());
         assert!(normalized_file_name("folder\\notes.md").is_err());
+    }
+
+    #[test]
+    fn rejects_control_characters() {
+        assert!(normalized_file_name("notes\u{0000}.md").is_err());
+    }
+
+    #[cfg(target_os = "windows")]
+    #[test]
+    fn rejects_windows_reserved_names_and_characters() {
+        for name in [
+            "CON",
+            "con.md",
+            "PRN.markdown",
+            "AUX.txt",
+            "NUL",
+            "COM1.md",
+            "LPT9",
+            "notes?.md",
+            "notes*.md",
+            "notes.md.",
+        ] {
+            assert_eq!(
+                normalized_file_name(name).unwrap_err(),
+                "invalidName",
+                "{name}"
+            );
+        }
+        assert!(normalized_file_name("console.md").is_ok());
+        assert!(normalized_file_name("COM10.md").is_ok());
     }
 
     #[test]

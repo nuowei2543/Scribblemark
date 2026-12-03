@@ -491,7 +491,7 @@ Web 层不得在未经工作区校验的情况下接收任意文件系统路径�
 | 样式 | CSS 自定义属性，本地打包字体 |
 | 原生文件层 | Rust commands + Tauri dialog plugin |
 | 浏览器演示 | 同一前端的 localStorage 适配器 |
-| CI | GitHub Actions 前端构建 + Pages 演示部署 |
+| CI / 发布 | GitHub Actions 三平台桌面构建、GitHub Release 附件 + Pages 演示部署 |
 
 当前已覆盖直接编辑、文件夹与单文件打开、文件切换、大纲、自动保存、最近文件/最近工作区原生子菜单、外部文件监听与冲突恢复、HTML 导出、打印/PDF、深色/浅色主题、中英文切换、自定义 CSS 和命令面板。
 

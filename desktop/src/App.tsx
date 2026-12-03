@@ -42,6 +42,7 @@ import {
   normalizeFileName,
   stripMarkdownExtension
 } from "./lib/text";
+import { formatShortcut } from "./lib/platform";
 import { platform } from "./platform";
 import {
   configureNativeMenu,
@@ -1198,26 +1199,26 @@ export default function App() {
 
     const commandItems: CommandItem[] = [
       command("file.quickOpen", copy.quickOpen, "search", {
-        hint: copy.shortcutQuickOpen,
+        hint: formatShortcut(copy.shortcutQuickOpen),
         quick: true
       }),
       command("app.commands", copy.commandPalette, "code", {
-        hint: copy.shortcutCommands,
+        hint: formatShortcut(copy.shortcutCommands),
         quick: true
       }),
       command("file.openFile", copy.openFile, "file"),
       command("file.openFolder", copy.openFolder, "folder"),
       command("file.new", copy.newFile, "plus", {
-        hint: copy.shortcutNew
+        hint: formatShortcut(copy.shortcutNew)
       }),
       command("file.save", copy.save, "save", {
-        hint: copy.shortcutSave,
+        hint: formatShortcut(copy.shortcutSave),
         quick: true,
         disabled: !hasDocument,
         disabledReason: copy.noDocumentTitle
       }),
       command("file.saveAs", copy.saveAs, "save", {
-        hint: copy.shortcutSaveAs,
+        hint: formatShortcut(copy.shortcutSaveAs),
         disabled: !hasDocument || saveState === "saving",
         disabledReason: copy.noDocumentTitle
       }),
@@ -1250,7 +1251,7 @@ export default function App() {
         disabledReason: copy.noDocumentTitle
       }),
       command("edit.find", copy.find, "search", {
-        hint: copy.shortcutFind,
+        hint: formatShortcut(copy.shortcutFind),
         quick: true,
         disabled: documentDisabled,
         disabledReason: copy.noDocumentTitle
@@ -1260,13 +1261,13 @@ export default function App() {
         disabledReason: copy.noDocumentTitle
       }),
       command("view.sourceMode", copy.toggleSourceMode, "code", {
-        hint: copy.shortcutSource,
+        hint: formatShortcut(copy.shortcutSource),
         quick: true,
         disabled: documentDisabled,
         disabledReason: copy.noDocumentTitle
       }),
       command("view.focusMode", copy.toggleFocusMode, "sun", {
-        hint: copy.shortcutFocus,
+        hint: formatShortcut(copy.shortcutFocus),
         quick: true,
         disabled: documentDisabled || sourceMode,
         disabledReason: documentDisabled
@@ -1274,7 +1275,7 @@ export default function App() {
           : copy.sourceMode
       }),
       command("view.typewriterMode", copy.toggleTypewriterMode, "check", {
-        hint: copy.shortcutTypewriter,
+        hint: formatShortcut(copy.shortcutTypewriter),
         quick: true,
         disabled: documentDisabled || sourceMode,
         disabledReason: documentDisabled
@@ -1282,13 +1283,13 @@ export default function App() {
           : copy.sourceMode
       }),
       command("view.wordCount", copy.wordCount, "code", {
-        hint: copy.shortcutWordCount,
+        hint: formatShortcut(copy.shortcutWordCount),
         quick: true,
         disabled: documentDisabled,
         disabledReason: copy.noDocumentTitle
       }),
       command("view.sidebar", copy.toggleSidebar, "sidebar", {
-        hint: copy.shortcutSidebar
+        hint: formatShortcut(copy.shortcutSidebar)
       }),
       command("view.files", copy.files, "folder", { quick: true }),
       command("view.outline", copy.outline, "code", { quick: true }),
@@ -1332,18 +1333,18 @@ export default function App() {
         disabledReason: copy.noDocumentTitle
       }),
       command("format.bold", copy.bold, "code", {
-        hint: "⌘B",
+        hint: formatShortcut("⌘B"),
         quick: true,
         disabled: editorDisabled,
         disabledReason: copy.noDocumentTitle
       }),
       command("format.italic", copy.italic, "code", {
-        hint: "⌘I",
+        hint: formatShortcut("⌘I"),
         disabled: editorDisabled,
         disabledReason: copy.noDocumentTitle
       }),
       command("format.underline", copy.underline, "code", {
-        hint: "⌘U",
+        hint: formatShortcut("⌘U"),
         disabled: editorDisabled,
         disabledReason: copy.noDocumentTitle
       }),
@@ -1352,12 +1353,12 @@ export default function App() {
         disabledReason: copy.noDocumentTitle
       }),
       command("format.inlineCode", copy.inlineCode, "code", {
-        hint: "⌘E",
+        hint: formatShortcut("⌘E"),
         disabled: editorDisabled,
         disabledReason: copy.noDocumentTitle
       }),
       command("format.link", copy.link, "code", {
-        hint: "⌘L",
+        hint: formatShortcut("⌘L"),
         disabled: editorDisabled,
         disabledReason: copy.noDocumentTitle
       }),
@@ -1400,12 +1401,12 @@ export default function App() {
       command("app.settings", copy.settings, "settings"),
       command("app.about", copy.aboutApp, "info"),
       command("file.close", copy.closeWindow, "close", {
-        hint: "⌘W",
+        hint: formatShortcut("⌘W"),
         disabled: platform.mode !== "desktop",
         disabledReason: copy.desktopOnly
       }),
       command("app.quit", copy.quitApp, "close", {
-        hint: "⌘Q",
+        hint: formatShortcut("⌘Q"),
         disabled: platform.mode !== "desktop",
         disabledReason: copy.desktopOnly
       })
